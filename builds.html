@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#080808"/>
 <title>All Builds — Arsh Hashmi</title>
-<meta name="description" content="Every project Arsh Hashmi is building — active aerodynamics, autonomous systems, combat robots, automotive builds, and more. Free build guides available."/>
+  <meta name="description" content="The builds of Arsh Hashmi: AVIWS, an IMU-driven active rear wing for his BMW, a self-driving F1 car, Formula SAE aero parts, custom PCs and rebuilt cars.">
+  <link rel="canonical" href="https://arshhashmi.com/builds">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arsh Hashmi">
+  <meta property="og:title" content="Everything Arsh Hashmi has built">
+  <meta property="og:description" content="The builds of Arsh Hashmi: AVIWS, an IMU-driven active rear wing for his BMW, a self-driving F1 car, Formula SAE aero parts, custom PCs and rebuilt cars.">
+  <meta property="og:url" content="https://arshhashmi.com/builds">
+  <meta property="og:image" content="https://arshhashmi.com/images/aviws/wing-standalone.jpg">
+  <meta property="og:image:alt" content="The active rear wing Arsh Hashmi designed and built">
+  <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -2521,6 +2530,11 @@ section.panel.dark{background:var(--paper);color:var(--ink)}
 .pfooter-legal a:hover{color:#f0f0f0}
 .pfooter-legal span{color:#3d3d3d}
 @media(max-width:700px){.pfooter-legal{width:100%;padding:.35rem 0}}
+
+/* Five links don't fit one phone row at full length, so the long labels
+   swap for one word each there (What I Built -> Builds, and so on). */
+.nav-short{display:none}
+@media(max-width:680px){.nav-long{display:none}.nav-short{display:inline}}
 </style>
 </head>
 <body>
@@ -2532,9 +2546,10 @@ section.panel.dark{background:var(--paper);color:var(--ink)}
   </a>
   <ul class="nav-links">
     <li><a href="index.html#hero-name">Home</a></li>
-    <li><a href="builds.html" class="is-active">What I Built</a></li>
-    <li><a href="guides.html">How-To Guides</a></li>
-    <li><a href="about.html">About Me</a></li>
+    <li><a href="builds.html" class="is-active"><span class="nav-long">What I Built</span><span class="nav-short">Builds</span></a></li>
+    <li><a href="guides.html"><span class="nav-long">How-To Guides</span><span class="nav-short">Guides</span></a></li>
+    <li><a href="my-picks.html"><span class="nav-long">My Picks</span><span class="nav-short">Picks</span></a></li>
+    <li><a href="about.html"><span class="nav-long">About Me</span><span class="nav-short">About</span></a></li>
   </ul>
   <div class="nav-right">
     <a href="contact.html" class="nav-cta">Contact</a>

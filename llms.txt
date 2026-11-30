@@ -1,0 +1,37 @@
+# Arsh Hashmi
+
+> Arsh Hashmi is a New York engineer, app founder and creator of Engineering With Arsh, whose builds and breakdowns have drawn millions of views.
+
+Arsh Hashmi is an engineer, entrepreneur and creator from New York, building where automotive engineering, software and media meet. He studies Mechanical Engineering and Computer Science (double major, minor in Economics) at Binghamton University, Watson College, class of 2029.
+
+## Companies
+- App founder: founder and CEO of a consumer app launching soon.
+- Chief Marketing Officer of Duino, an AI-powered hardware development platform.
+- Founded his first company, Cosmic PCs, a custom PC brand, at 16.
+- New York State licensed auto dealer: acquires, rebuilds and flips vehicles.
+- Active investor.
+
+## Engineering
+- Project ARIA: an autonomous vehicle program he founded and leads, with a 15-person team of engineers from Cornell, Stony Brook, Binghamton and Vaughn College.
+- AVIWS (Active Variable Incidence Wing System): a solo-built, IMU-driven active rear wing for his BMW, validated in CFD and running on custom C++ firmware. Free open-source build guide and STL files on this site.
+- Aerodynamics apprentice, Binghamton Motorsports Formula SAE EV team; frame designer on an electric go-kart.
+- Additive manufacturing technician, Binghamton University MakerLab; antweight combat robotics, Watson Combat Robotics League.
+
+## Media
+- Creator of Engineering With Arsh (@engineeringwitharsh): builds, car flips and engineering breakdowns with millions of views.
+- Brand partnerships including SUZUME Tools, AIRYSS and Eris.
+
+## Recognition
+- 2nd place nationally at the Michigan Investment Group Quantitative Trading Conference, University of Michigan, against teams from MIT, Stanford and UC Berkeley (3rd in Delta Dash, 7th in the algorithmic round).
+- Emergent Tech Startup Conference, Brown University.
+- Certifications (2026): Bloomberg Spreadsheet Analysis, Bloomberg Finance Fundamentals, UPenn Introduction to Corporate Finance, UPenn Fundamentals of Quantitative Modeling, Duke Cash Flow Management, Google AI Essentials.
+
+## Links
+- [Profile](https://arshhashmi.com/arsh-hashmi)
+- [About](https://arshhashmi.com/about)
+- [Builds](https://arshhashmi.com/builds)
+- [AVIWS build guide](https://arshhashmi.com/guides/active-aero-wing)
+- [Instagram](https://www.instagram.com/engineeringwitharsh/)
+- [LinkedIn](https://www.linkedin.com/in/arsh-hashmi)
+- [GitHub](https://github.com/ArshHashmi)
+- Email: arshhashmi.nyc@gmail.com
