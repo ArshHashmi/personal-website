@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /demo-showcase.html
+
+Sitemap: https://arshhashmi.com/sitemap.xml
