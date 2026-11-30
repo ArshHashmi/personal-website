@@ -1,11 +1,11 @@
 # Arsh Hashmi
 
-> Arsh Hashmi is a New York engineer, founder and CEO of Chirp, and creator of Engineering With Arsh, whose builds and breakdowns have drawn millions of views.
+> Arsh Hashmi is a New York engineer, app founder and creator of Engineering With Arsh, whose builds and breakdowns have drawn millions of views.
 
 Arsh Hashmi is an engineer, entrepreneur and creator from New York, building where automotive engineering, software and media meet. He studies Mechanical Engineering and Computer Science (double major, minor in Economics) at Binghamton University, Watson College, class of 2029.
 
 ## Companies
-- Founder and CEO of Chirp, a real-time proximity voice platform for drivers.
+- App founder: founder and CEO of a consumer app launching soon.
 - Chief Marketing Officer of Duino, an AI-powered hardware development platform.
 - Founded his first company, Cosmic PCs, a custom PC brand, at 16.
 - New York State licensed auto dealer: acquires, rebuilds and flips vehicles.
