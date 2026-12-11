@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#080808">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#080808"/>
+<title>How to deep clean an Xbox One S | Arsh Hashmi</title>
+<meta name="description" content="How I deep cleaned a $20 Xbox One S: the tools, getting the case open without snapping the clips, washing the fan and replacing the dried-out thermal paste. Step by step, with photos."/>
+<link rel="canonical" href="https://arshhashmi.com/guides/xbox-deep-clean"/>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arsh Hashmi">
+<meta property="og:title" content="How to deep clean an Xbox One S">
+<meta property="og:description" content="The tools, the steps and the mistakes. Getting the case open, washing the fan and replacing the thermal paste, with photos of every step.">
+<meta property="og:url" content="https://arshhashmi.com/guides/xbox-deep-clean">
+<meta property="og:image" content="https://arshhashmi.com/images/xbox/xbox-one-s-guide-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Xbox One S fan before and after cleaning">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#f0f0f0;
+  --paper:#080808;
+  --surface:#0f0f0f;
+  --surface-2:#141414;
+  --fog:#555555;
+  --mist:#909090;
+  --line:rgba(255,255,255,.09);
+  --sans:'Sora',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --ui:'Manrope',sans-serif;
+  --amber:#f59e0b;
+  --green:#22c55e;
+
+  /* ── Chart palette ───────────────────────────────────────────────
+     The three wing modes, coloured once and used everywhere on the
+     page so a mode's colour means the same thing in the CFD strip, the
+     bar charts and the state diagram. Dark-mode steps validated as a
+     set against this page's #0f0f0f chart surface: lightness band and
+     chroma floor pass, worst CVD ΔE 9.4 (deutan), worst normal-vision
+     ΔE 20.9, all three ≥3:1 contrast. Every bar also carries a text
+     label, so identity is never colour alone. */
+  --m-neutral:#3987e5;
+  --m-cruise:#199e70;
+  --m-airbrake:#d95926;
+}
+html{
+  scroll-behavior:smooth;background:#080808;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+a,button{-webkit-tap-highlight-color:rgba(255,255,255,.12);touch-action:manipulation}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+
+/* ── NAV (shared across every sub-page — unchanged) ── */
+.pnav{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:60px;
+  padding:0 5vw;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  background:rgba(8,8,8,.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.pnav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.pnav-logo-wordmark{font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap;line-height:1}
+.pnav-links{display:flex;list-style:none;align-items:center;gap:.4rem;justify-content:center}
+.pnav-links a{font-family:var(--ui);font-size:.82rem;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.72);text-decoration:none;padding:.46rem 1.05rem;border-radius:7px;white-space:nowrap;background:rgba(255,255,255,.08);transition:color .14s,background .14s}
+.pnav-links a:hover{color:#fff;background:rgba(255,255,255,.16)}
+.pnav-links a.is-active{color:#fff;background:rgba(255,255,255,.14)}
+.pnav-right{display:flex;align-items:center;gap:.65rem;justify-self:end}
+.pnav-cta{font-family:var(--sans);font-size:.82rem;font-weight:400;letter-spacing:-.01em;color:rgba(255,255,255,.28);text-decoration:none;white-space:nowrap;transition:color .15s}
+.pnav-cta:hover{color:rgba(255,255,255,.55)}
+@media(max-width:680px){
+  .pnav{
+    height:auto;padding:.55rem 4vw;row-gap:.5rem;
+    grid-template-columns:1fr auto;
+  }
+  .pnav-logo{grid-column:1;grid-row:1}
+  .pnav-right{grid-column:2;grid-row:1}
+  .pnav-links{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:.3rem}
+  /* Capsules on a phone too. They read as buttons on the desktop bar and
+     as bare words here, which made the row look like a caption. */
+  .pnav-links a{
+    font-size:.78rem;padding:.4rem .62rem;flex:0 0 auto;
+    background:rgba(255,255,255,.08);border-radius:8px;
+    color:rgba(255,255,255,.74);
+    display:flex;align-items:center;min-height:34px;
+  }
+  .pnav-links a.is-active,.pnav-links a:hover{background:rgba(255,255,255,.2);color:#fff}
+  .pnav-logo{min-height:34px;align-items:center}
+  .pnav-logo-wordmark{font-size:.76rem}
+  .pnav-cta{padding:.5rem 0;font-size:.82rem}
+}
+.back-fab{
+  position:fixed;top:72px;left:1.5rem;z-index:150;
+  display:inline-flex;align-items:center;gap:.48rem;
+  font-family:var(--mono);font-size:.56rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(240,240,240,.42);
+  background:rgba(10,10,10,.62);
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.08);border-radius:999px;
+  padding:.5rem 1rem .5rem .68rem;
+  text-decoration:none;
+  box-shadow:0 2px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:color .3s cubic-bezier(.16,1,.3,1),border-color .3s cubic-bezier(.16,1,.3,1),background .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1);
+}
+.back-fab:hover{color:rgba(240,240,240,.95);border-color:rgba(255,255,255,.22);background:rgba(22,22,22,.88);box-shadow:0 4px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);transform:translateX(-2px)}
+.back-fab:active{transform:translateX(-1px) scale(.98);transition-duration:.1s}
+.back-fab-icon{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);flex-shrink:0;transition:background .3s cubic-bezier(.16,1,.3,1),border-color .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1)}
+.back-fab:hover .back-fab-icon{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);transform:translateX(-1px)}
+.back-fab-icon svg{width:9px;height:9px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body .back-fab{top:88px;left:1rem}
+@media(max-width:900px){ .back-fab{display:none} }
+/* View Transitions */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:200ms ease-out both vt-out}
+::view-transition-new(root){animation:380ms cubic-bezier(.16,1,.3,1) 80ms both vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+.pnav{view-transition-name:site-nav}
+.back-fab{view-transition-name:back-fab}
+::view-transition-old(site-nav),::view-transition-new(site-nav),::view-transition-old(back-fab),::view-transition-new(back-fab){animation:none;mix-blend-mode:normal}
+
+/* ══════════════════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════════════════ */
+/* ── Page head ── */
+.ghero{padding:9rem 6vw 0;max-width:1400px;margin:0 auto}
+.gkicker{font-family:var(--ui);font-size:.95rem;font-weight:600;color:var(--mist);display:block;margin-bottom:1.1rem}
+.gtitle{
+  font-family:var(--sans);font-size:clamp(2.4rem,5.6vw,4.8rem);font-weight:800;
+  letter-spacing:-.045em;line-height:1;color:var(--ink);max-width:16ch;
+}
+.glead{margin-top:1.6rem;font-size:1.12rem;font-weight:300;line-height:1.78;color:var(--mist);max-width:56ch}
+
+/* ── Status ── */
+.gstatus{
+  margin:3.2rem 0 0;padding:1.5rem 1.7rem;border-radius:13px;
+  background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+  max-width:64ch;
+}
+.gstatus-t{font-family:var(--sans);font-size:1.1rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.gstatus-d{margin-top:.5rem;font-family:var(--ui);font-size:.96rem;font-weight:500;line-height:1.6;color:var(--mist)}
+
+/* ── What it will cover ── */
+.gsec{padding:5.5rem 6vw 0;max-width:1400px;margin:0 auto}
+.gsec-t{font-family:var(--sans);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-.035em;color:var(--ink)}
+.gchapters{margin-top:2.2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 3vw}
+.gchap{display:flex;gap:1.1rem;align-items:baseline}
+.gchap-n{font-family:var(--sans);font-size:.95rem;font-weight:700;color:var(--fog);flex-shrink:0;min-width:1.6rem}
+.gchap-b{min-width:0}
+.gchap-t{font-family:var(--sans);font-size:1.06rem;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.gchap-d{margin-top:.3rem;font-family:var(--ui);font-size:.93rem;font-weight:500;line-height:1.55;color:var(--mist)}
+
+/* ── Back to the write-up ── */
+.gback{
+  margin:5rem 6vw 0;max-width:1400px;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  padding:2.1rem 2.3rem;border-radius:14px;text-decoration:none;color:inherit;
+  background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+  transition:background .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.16,1,.3,1);
+}
+@media(min-width:1520px){.gback{margin-left:auto;margin-right:auto}}
+.gback:hover{background:#171c24;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transform:translateY(-2px)}
+.gback:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:3px}
+.gback-txt{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.gback-t{font-family:var(--sans);font-size:1.4rem;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.gback-d{font-family:var(--ui);font-size:.96rem;font-weight:500;line-height:1.55;color:var(--mist);max-width:52ch}
+.gback-arrow{flex-shrink:0;color:var(--ink);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.gback:hover .gback-arrow{transform:translateX(5px)}
+
+.pfooter{
+  margin-top:5rem;padding:2.6rem 6vw;
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.pfooter-brand{font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.pfooter-note{font-family:var(--ui);font-size:.9rem;font-weight:500;color:var(--fog)}
+.pfooter-back{
+  font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:-.01em;
+  color:var(--ink);text-decoration:none;padding-bottom:4px;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;
+}
+
+@media(max-width:900px){
+  .gchapters{grid-template-columns:1fr;gap:1.4rem}
+}
+@media(max-width:700px){
+  .ghero{padding:7.5rem 5vw 0}
+  .gsec{padding:3.8rem 5vw 0}
+  .glead{font-size:1.04rem;line-height:1.7}
+  .gstatus{padding:1.3rem 1.3rem;margin-top:2.4rem}
+  .gback{margin:3.4rem 5vw 0;padding:1.5rem 1.4rem;gap:1.1rem;border-radius:12px}
+  .gback-t{font-size:1.15rem}
+  .gback-d{font-size:.9rem}
+  .gback-arrow{width:20px;height:11px}
+  .pfooter{padding:2rem 5vw;gap:1.1rem}
+  .pfooter-back{padding:.6rem 0}
+  .pfooter-brand{display:inline-block;padding:.6rem 0}
+  .pfooter-note{width:100%}
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   GUIDE
+   Long-form build instructions. Steps are numbered and self-contained,
+   the reasoning sits in callouts beside the doing, and every number in
+   here comes from the report rather than from memory.
+   ══════════════════════════════════════════════════════════════════ */
+.gwrap{max-width:1400px;margin:0 auto;padding:0 6vw}
+.gsec{padding:5.5rem 0 0}
+.gsec-t{font-family:var(--sans);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.06;color:var(--ink)}
+.gsec-lead{margin-top:1.1rem;font-size:1.08rem;font-weight:300;line-height:1.75;color:var(--mist);max-width:62ch}
+.gsec-lead b{color:var(--ink);font-weight:600}
+.gp{margin-top:1.1rem;font-size:1.04rem;font-weight:300;line-height:1.78;color:var(--mist);max-width:66ch}
+.gp b{color:var(--ink);font-weight:600}
+.gp code,.ginline{font-family:var(--mono);font-size:.92em;color:var(--ink);background:rgba(255,255,255,.07);padding:.12em .4em;border-radius:4px}
+
+/* ── Meta strip ── */
+.gmeta{
+  margin-top:2.6rem;display:grid;min-width:0;
+  grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1.6rem 2rem;
+}
+.gmeta-v{font-family:var(--sans);font-size:1.5rem;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.gmeta-k{margin-top:.3rem;font-family:var(--ui);font-size:.9rem;font-weight:500;line-height:1.45;color:var(--fog)}
+
+/* ── Steps ── */
+.step{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:1.6rem;margin-top:3.4rem}
+.step > div{min-width:0}
+.step-n{
+  font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--ink);
+  width:3.4rem;height:3.4rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.step-t{font-family:var(--sans);font-size:1.32rem;font-weight:700;letter-spacing:-.025em;color:var(--ink);padding-top:.6rem}
+.step .gp:first-of-type{margin-top:.8rem}
+
+/* ── Callouts ── */
+.note,.warn{
+  margin-top:1.5rem;padding:1.25rem 1.4rem;border-radius:12px;max-width:66ch;
+  background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+}
+.warn{background:#1c1410;box-shadow:inset 0 0 0 1px rgba(217,89,38,.4)}
+.note-t,.warn-t{font-family:var(--sans);font-size:1.02rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.warn-t{color:#ffa06a}
+.note-d,.warn-d{margin-top:.5rem;font-family:var(--ui);font-size:.98rem;font-weight:500;line-height:1.65;color:var(--mist)}
+.note-d b,.warn-d b{color:var(--ink);font-weight:700}
+
+/* ── Bill of materials ── */
+.bom-wrap{margin-top:2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.bom{width:100%;min-width:660px;border-collapse:collapse;font-family:var(--ui);font-size:.96rem}
+.bom th{
+  text-align:left;font-weight:700;color:var(--ink);font-size:.9rem;
+  padding:.8rem .9rem;border-bottom:1px solid rgba(255,255,255,.16);white-space:nowrap;
+}
+.bom td{padding:.9rem;border-bottom:1px solid rgba(255,255,255,.07);color:var(--mist);vertical-align:top;line-height:1.5}
+.bom td:first-child{color:var(--ink);font-weight:600}
+.bom tr:last-child td{border-bottom:0}
+.bom-qty{white-space:nowrap;color:var(--ink)}
+.bom-hint{display:none;margin-top:.85rem;font-family:var(--ui);font-size:.88rem;font-weight:500;color:var(--fog)}
+
+/* ── Checklists ── */
+.check{margin-top:1.6rem;display:grid;gap:.75rem;max-width:66ch;padding:0;list-style:none}
+/* Not a grid. In a grid container every child element becomes its own
+   item, so the <b> lead-in and the sentence after it landed in separate
+   cells and the text wrapped a word at a time. An absolutely positioned
+   marker leaves the content as ordinary flowing inline text. */
+.check li{
+  position:relative;padding-left:2.2rem;
+  font-family:var(--ui);font-size:1rem;font-weight:500;line-height:1.6;color:var(--mist);
+}
+.check li::before{
+  content:'';position:absolute;left:0;top:.18em;
+  width:1.35rem;height:1.35rem;border-radius:5px;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);
+}
+.check li b{color:var(--ink);font-weight:700}
+
+/* ── Spec pairs ── */
+.specs{margin-top:1.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1.4rem 2rem;max-width:70ch;min-width:0}
+.spec-v{font-family:var(--sans);font-size:1.25rem;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.spec-k{margin-top:.25rem;font-family:var(--ui);font-size:.9rem;font-weight:500;line-height:1.45;color:var(--fog)}
+
+/* ── Figures ── */
+.gfig{margin:2.2rem 0 0}
+.gfig-img{
+  position:relative;overflow:hidden;border-radius:12px;background:#0a0a0a;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 26px 50px -30px rgba(0,0,0,1);
+}
+.gfig-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gfig-img.contain{background:#0d1117}
+.gfig-img.contain img{object-fit:contain}
+.r169 .gfig-img{aspect-ratio:16/9}
+.r43  .gfig-img{aspect-ratio:4/3}
+.gfig-cap{margin-top:.85rem;font-family:var(--ui);font-size:.94rem;font-weight:500;line-height:1.6;color:var(--fog);max-width:70ch}
+.gfig-cap b{color:var(--ink);font-weight:700}
+.gpair{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2.2rem}
+.gpair .gfig{margin-top:0}
+
+/* ── Code ── */
+.code-wrap{margin-top:1.8rem;border-radius:12px;overflow:hidden;background:#0c1015;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.code-bar{
+  padding:.7rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.09);
+  font-family:var(--ui);font-size:.88rem;font-weight:600;color:var(--mist);
+}
+.code{margin:0;padding:1.1rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.code code{font-family:var(--mono);font-size:.86rem;line-height:1.75;color:#cfd6e0;white-space:pre;display:block}
+.code .c{color:#6b7480}
+.code .k{color:#8cc4ff}
+.code .n{color:#ffa06a}
+
+/* ── Mode row ── */
+.modes3{margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.m3{padding:1.3rem 1.4rem;border-radius:13px;background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.m3-top{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem}
+.m3-n{font-family:var(--sans);font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.m3-a{font-family:var(--sans);font-size:1.05rem;font-weight:700}
+.m3-d{margin-top:.6rem;font-family:var(--ui);font-size:.94rem;font-weight:500;line-height:1.55;color:var(--mist)}
+.m3-f{margin-top:.9rem;font-family:var(--ui);font-size:.9rem;font-weight:500;color:var(--fog)}
+.m3-f b{color:var(--ink);font-weight:700}
+
+@media(max-width:900px){
+  .gpair{grid-template-columns:1fr;gap:1.4rem}
+  .modes3{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .gwrap{padding:0 5vw}
+  .gsec{padding-top:3.6rem}
+  .gsec-t{font-size:clamp(1.55rem,6.4vw,2.1rem)}
+  .gsec-lead{font-size:1.02rem}
+  .gp{font-size:1rem}
+  .step{grid-template-columns:minmax(0,1fr);gap:.9rem;margin-top:2.6rem}
+  .step-n{width:2.7rem;height:2.7rem;font-size:.95rem}
+  .step-t{padding-top:0;font-size:1.18rem}
+  .gmeta{gap:1.3rem 1.4rem}
+  .gmeta-v{font-size:1.3rem}
+  .bom-hint{display:block}
+  .note,.warn{padding:1.1rem 1.15rem}
+  .code code{font-size:.8rem}
+}
+
+@media(max-width:700px){
+  /* A scrolling table on a phone hides the column that matters and leaves
+     tall empty rows behind it. Each part becomes its own card instead,
+     captioned from the header row it no longer has. */
+  .bom-wrap{overflow-x:visible}
+  .bom{min-width:0;display:block}
+  .bom thead{display:none}
+  .bom tbody,.bom tr,.bom td{display:block}
+  .bom tr{
+    padding:1.1rem 1.2rem;margin-bottom:.9rem;border-radius:12px;
+    background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+  }
+  .bom td{border:0;padding:0}
+  .bom td:first-child{font-size:1.08rem;font-weight:700;line-height:1.35}
+  .bom td[data-l]::before{
+    content:attr(data-l);display:block;
+    font-family:var(--ui);font-size:.8rem;font-weight:600;letter-spacing:.005em;
+    color:var(--fog);margin:.75rem 0 .15rem;
+  }
+  .bom-hint{display:none}
+}
+
+/* ── Downloads ──
+   The parts are provided, so this is the section the page is built around.
+   Each card is one printable part with its own file. */
+.dl-all{
+  display:flex;align-items:center;justify-content:space-between;gap:1.6rem;
+  margin-top:2rem;padding:1.7rem 1.9rem;border-radius:14px;text-decoration:none;color:inherit;
+  background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+  transition:background .3s ease,box-shadow .3s ease,transform .3s cubic-bezier(.16,1,.3,1);
+}
+.dl-all:hover{background:#171c24;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);transform:translateY(-2px)}
+.dl-all:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:3px}
+.dl-all-t{font-family:var(--sans);font-size:1.3rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);display:block}
+.dl-all-d{margin-top:.4rem;font-family:var(--ui);font-size:.95rem;font-weight:500;line-height:1.5;color:var(--mist);display:block}
+.dl-icon{flex-shrink:0;color:var(--ink)}
+
+.parts{margin-top:1.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.1rem}
+.part{
+  display:flex;flex-direction:column;gap:.55rem;min-width:0;
+  padding:1.25rem 1.35rem;border-radius:13px;
+  background:#0f1319;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.part-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.part-n{font-family:var(--sans);font-size:1.06rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.part-q{flex-shrink:0;font-family:var(--ui);font-size:.86rem;font-weight:600;color:var(--fog)}
+.part-d{font-family:var(--ui);font-size:.93rem;font-weight:500;line-height:1.55;color:var(--mist)}
+.part-dl{
+  margin-top:auto;padding-top:.9rem;display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:-.01em;
+  color:var(--ink);text-decoration:none;align-self:flex-start;
+}
+.part-dl span{
+  padding-bottom:3px;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;
+}
+.part-dl svg{flex-shrink:0;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.part-dl:hover svg{transform:translateY(2px)}
+.part.is-missing .part-dl{pointer-events:none;color:var(--fog)}
+.part.is-missing .part-dl span{background:none}
+
+/* ── Licence strip ── */
+.lic{
+  margin-top:2rem;padding:1.4rem 1.5rem;border-radius:13px;
+  background:#181207;box-shadow:inset 0 0 0 1px rgba(245,165,36,.32);
+}
+.lic-t{font-family:var(--sans);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:#f5c06a}
+.lic-d{margin-top:.55rem;font-family:var(--ui);font-size:.98rem;font-weight:500;line-height:1.65;color:var(--mist)}
+.lic-d b{color:var(--ink);font-weight:700}
+.lic-d a{color:#f5c06a;text-decoration:underline;text-underline-offset:3px}
+
+/* ── Print table ── */
+.pt-wrap{margin-top:2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pt{width:100%;min-width:640px;border-collapse:collapse;font-family:var(--ui);font-size:.96rem}
+.pt th{text-align:left;font-weight:700;color:var(--ink);font-size:.9rem;padding:.8rem .9rem;border-bottom:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.pt td{padding:.9rem;border-bottom:1px solid rgba(255,255,255,.07);color:var(--mist);vertical-align:top;line-height:1.5}
+.pt td:first-child{color:var(--ink);font-weight:600}
+.pt tr:last-child td{border-bottom:0}
+
+@media(max-width:700px){
+  .dl-all{padding:1.35rem 1.3rem;gap:1rem;border-radius:12px}
+  .dl-all-t{font-size:1.12rem}
+  .dl-all-d{font-size:.9rem}
+  .dl-icon{width:22px;height:22px}
+  .parts{grid-template-columns:1fr}
+  /* Same stacking as the materials table: the column worth reading is last. */
+  .pt-wrap{overflow-x:visible}
+  .pt{min-width:0;display:block}
+  .pt thead{display:none}
+  .pt tbody,.pt tr,.pt td{display:block}
+  .pt tr{padding:1.1rem 1.2rem;margin-bottom:.9rem;border-radius:12px;background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+  .pt td{border:0;padding:0}
+  .pt td:first-child{font-size:1.06rem;font-weight:700}
+  .pt td[data-l]::before{
+    content:attr(data-l);display:block;
+    font-family:var(--ui);font-size:.8rem;font-weight:600;color:var(--fog);margin:.75rem 0 .15rem;
+  }
+}
+
+.pfooter-legal{display:flex;align-items:center;gap:.9rem;font-family:'Manrope',sans-serif;font-size:.88rem;font-weight:500}
+.pfooter-legal a{color:#7d7d7d;text-decoration:none}
+.pfooter-legal a:hover{color:#f0f0f0}
+.pfooter-legal span{color:#3d3d3d}
+@media(max-width:700px){.pfooter-legal{width:100%;padding:.35rem 0}}
+
+/* Five links don't fit one phone row at full length, so the long labels
+   swap for one word each there (What I Built -> Builds, and so on). */
+.nav-short{display:none}
+@media(max-width:680px){.nav-long{display:none}.nav-short{display:inline}}
+
+/* ══════════════════════════════════════════════════════════════════
+   XBOX GUIDE
+   Everything here was shot on a phone, so the photos are portrait.
+   Pairs stay side by side down to small phones, where a single column
+   of 4:5 frames would turn each step into a long scroll of pictures.
+   ══════════════════════════════════════════════════════════════════ */
+.r45 .gfig-img{aspect-ratio:4/5}
+.gfig-narrow{max-width:520px}
+.gwrap .gpair{max-width:880px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.2rem;max-width:880px}
+.ba .gfig{margin-top:0}
+.mlist{margin-top:1.6rem;padding:0;list-style:none;counter-reset:m;display:grid;gap:1.1rem;max-width:620px}
+.mlist li{counter-increment:m;position:relative;padding-left:2.4rem;font-family:var(--ui);font-size:1rem;font-weight:500;line-height:1.6;color:var(--mist)}
+.mlist li::before{content:"0" counter(m);position:absolute;left:0;top:0;font-family:var(--mono);font-size:.85rem;font-weight:500;color:var(--fog);padding-top:.15rem}
+.mlist b{color:var(--ink);font-weight:700}
+.ba-hero{margin-top:2.8rem;max-width:760px}
+.part-links{margin-top:auto;padding-top:.9rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.part-links .part-dl{margin-top:0;padding-top:0}
+.part-dl:hover svg{transform:translate(1px,-1px)}
+.glink{
+  font-family:var(--sans);font-weight:600;color:var(--ink);text-decoration:none;padding-bottom:3px;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;
+}
+@media(max-width:900px){
+  .gwrap .gpair{grid-template-columns:1fr 1fr;gap:1rem}
+}
+@media(max-width:700px){
+  .ba,.gwrap .gpair{gap:.75rem;margin-top:1.6rem}
+  .ba-hero{margin-top:2.2rem}
+  .ba .gfig-cap,.gwrap .gpair .gfig-cap{font-size:.86rem;line-height:1.5;margin-top:.6rem}
+  .gfig-img{border-radius:10px}
+  .gfig-narrow{max-width:none}
+}
+@media(max-width:380px){
+  .gwrap .gpair{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="pnav">
+  <a href="../index.html#hero-name" class="pnav-logo">
+    <span class="pnav-logo-wordmark">ENGINEERINGWITHARSH</span>
+  </a>
+  <ul class="pnav-links">
+    <li><a href="../index.html#hero-name">Home</a></li>
+    <li><a href="../builds.html"><span class="nav-long">What I Built</span><span class="nav-short">Builds</span></a></li>
+    <li><a href="../guides.html" class="is-active"><span class="nav-long">How-To Guides</span><span class="nav-short">Guides</span></a></li>
+    <li><a href="../my-picks.html"><span class="nav-long">My Picks</span><span class="nav-short">Picks</span></a></li>
+    <li><a href="../about.html"><span class="nav-long">About Me</span><span class="nav-short">About</span></a></li>
+  </ul>
+  <div class="pnav-right">
+    <a href="../contact.html" class="pnav-cta">Contact</a>
+  </div>
+</nav>
+<a href="../guides.html" class="back-fab" aria-label="Back to guides">
+  <span class="back-fab-icon"><svg viewBox="0 0 9 9"><polyline points="6,1 2,4.5 6,8"/></svg></span>
+  Back
+</a>
+
+<header class="ghero">
+  <span class="gkicker">How-to guide</span>
+  <h1 class="gtitle">Deep clean an Xbox One S</h1>
+  <p class="glead">I picked up this Xbox One S for $20. The top vent had a ring of dust on it, and
+     when the case came off the inside was worse: the fan was furred over and the thermal
+     paste on the chip had dried out completely. This is exactly how I took it apart, cleaned every part that
+     can be cleaned, put new paste on, and got it back together.</p>
+  <p class="glead"><b>You do not need to be good at this.</b> There is one fiddly part, getting the
+     bottom cover off, and I will tell you when you get to it. Everything else is screws.</p>
+
+  <div class="ba ba-hero">
+    <figure class="gfig r45">
+      <div class="gfig-img"><img src="../images/xbox/xbox-one-s-before-top-vent.jpg"
+           alt="The Xbox One S before cleaning, with a ring of dust across the top vent" fetchpriority="high" decoding="async"></div>
+      <figcaption class="gfig-cap"><b>Before.</b> See the ring on the top vent? That is the shape of
+        the fan, drawn in dust.</figcaption>
+    </figure>
+    <figure class="gfig r45">
+      <div class="gfig-img"><img src="../images/xbox/xbox-one-s-after-top-vent.jpg"
+           alt="The same Xbox One S after the deep clean, top vent spotless" decoding="async"></div>
+      <figcaption class="gfig-cap"><b>After.</b> Same console, same vent.</figcaption>
+    </figure>
+  </div>
+
+  <div class="gmeta">
+    <div><div class="gmeta-v">An afternoon</div><div class="gmeta-k">Hands-on time, going slowly</div></div>
+    <div><div class="gmeta-v">+1 day</div><div class="gmeta-k">For washed parts to dry</div></div>
+    <div><div class="gmeta-v">6</div><div class="gmeta-k">T10 screws hold the case together</div></div>
+    <div><div class="gmeta-v">1</div><div class="gmeta-k">Thing to buy: thermal paste</div></div>
+  </div>
+</header>
+
+<div class="gwrap">
+
+  <!-- ════════════════════════════════ WHY ══ -->
+  <section class="gsec">
+    <h2 class="gsec-t">Why bother.</h2>
+    <p class="gsec-lead">An Xbox pulls room air through its vents, across the fan and over the chip.
+      Over a few years that air leaves dust everywhere it goes: in the vents, on the fan
+      blades, and packed between the heatsink fins. Less air gets through, so the console runs
+      <b>hotter</b>, and the fan spins faster to make up for it, so it runs <b>louder</b>.</p>
+    <p class="gp">Then there is the thermal paste, the grey stuff between the chip and the heatsink
+      that carries heat across. It dries out with age. Mine had gone crusty and cracked, which means
+      it was barely doing its job. Blowing air through the vents fixes neither of these. You have to
+      open it up.</p>
+
+    <div class="gpair">
+      <figure class="gfig r45">
+        <div class="gfig-img"><img src="../images/xbox/xbox-one-s-vents-caked.jpg"
+             alt="The side vents of the Xbox chassis caked in grey dust" loading="lazy" decoding="async"></div>
+        <figcaption class="gfig-cap"><b>The side vents,</b> once the shell was off. This is where the
+          air is supposed to come in.</figcaption>
+      </figure>
+      <figure class="gfig r45">
+        <div class="gfig-img"><img src="../images/xbox/xbox-one-s-old-paste.jpg"
+             alt="Dried, cracked thermal paste on the Xbox One S processor" loading="lazy" decoding="async"></div>
+        <figcaption class="gfig-cap"><b>The old paste</b> on the chip. It should be a smooth, soft
+          layer. This was chalk.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ BEFORE YOU START ══ -->
+  <section class="gsec">
+    <h2 class="gsec-t">Before you start.</h2>
+    <ul class="check">
+      <li><b>Unplug everything</b> and leave it for a few minutes before you open it.</li>
+      <li><b>Clear a big table</b> and lay a towel down. You will end up with a lot of parts out at once.</li>
+      <li><b>Get something to keep screws in.</b> A tray with sections, or a piece of paper where you
+        put each step's screws in their own pile and write what they were for.</li>
+      <li><b>Take a photo before every step.</b> It costs nothing, and it is the whole answer to
+        "where did this cable go".</li>
+      <li><b>Wear gloves</b> and touch something metal before handling the boards, so you are not
+        carrying a static charge into them.</li>
+    </ul>
+
+    <div class="warn">
+      <div class="warn-t">Two things that will actually break it</div>
+      <p class="warn-d"><b>Water on anything with electronics in it.</b> The motherboard, the power
+        supply, the Wi-Fi board, the front board and the drives never go near the sink. Only bare
+        plastic, metal, the fan and the heatsink get washed. <b>And forcing the bottom cover.</b> It is
+        held on by plastic clips that snap if you lever too hard in one spot. Opening it also ends
+        any warranty, which on most One S consoles ran out years ago anyway.</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ TOOLS ══ -->
+  <section class="gsec" id="tools">
+    <h2 class="gsec-t">What you need.</h2>
+    <p class="gsec-lead">This is everything on my table. You probably own half of it already. Links go
+      to the same tool or the closest match I could find.</p>
+
+    <figure class="gfig r45 gfig-narrow">
+      <div class="gfig-img"><img src="../images/xbox/xbox-one-s-tools-pan.jpg"
+           alt="The tools for the job laid out: electric air duster, bit kit, toothbrush, paint brush, pry tool, spudger, thermal paste syringe, gloves, cloth and 99.9% isopropyl alcohol" loading="lazy" decoding="async"></div>
+      <figcaption class="gfig-cap"><b>The whole kit.</b> Air duster, bit kit, toothbrush, paint brush,
+        pry tool, spudger, paste, gloves, a cloth and the alcohol.</figcaption>
+    </figure>
+
+    <div class="parts">
+      <div class="part">
+        <div class="part-top"><span class="part-n">T10 Torx driver</span><span class="part-q">essential</span></div>
+        <p class="part-d">The six screws that hold the case together are T10. A cheap screwdriver
+          is fine. If you will open other things later, a bit kit is worth it: the iFixit Mako has a
+          TR10, which fits T10 screws too.</p>
+        <div class="part-links">
+          <a class="part-dl" href="https://www.amazon.com/s?k=t10+torx+screwdriver" target="_blank" rel="noopener"><span>T10 screwdriver</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="part-dl" href="https://www.ifixit.com/products/mako-driver-kit-64-precision-bits" target="_blank" rel="noopener"><span>Mako bit kit</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-top"><span class="part-n">Thin metal pry tool</span><span class="part-q">essential</span></div>
+        <p class="part-d">To get into the seam of the bottom cover in the first place. Plastic tools
+          are too thick to start it. The iFixit Jimmy is the one everyone uses for a reason.</p>
+        <div class="part-links">
+          <a class="part-dl" href="https://www.ifixit.com/products/jimmy" target="_blank" rel="noopener"><span>iFixit Jimmy</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-top"><span class="part-n">Plastic spudger</span><span class="part-q">essential</span></div>
+        <p class="part-d">Once the seam is open, switch to plastic so you are not gouging the case.
+          Also the right tool for unplugging ribbon and fan connectors.</p>
+        <div class="part-links">
+          <a class="part-dl" href="https://www.ifixit.com/products/spudger" target="_blank" rel="noopener"><span>Spudger</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-top"><span class="part-n">99% isopropyl alcohol</span><span class="part-q">essential</span></div>
+        <p class="part-d">For getting the old paste off the chip and the heatsink. It has to be the
+          high-strength stuff. The 70% rubbing alcohol in the bathroom is 30% water.</p>
+        <div class="part-links">
+          <a class="part-dl" href="https://www.amazon.com/s?k=99%25+isopropyl+alcohol" target="_blank" rel="noopener"><span>99% isopropyl</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-top"><span class="part-n">Thermal paste</span><span class="part-q">essential</span></div>
+        <p class="part-d">The only thing you actually use up. Any decent non-conductive paste works.
+          Arctic MX-4 is cheap, easy to spread and safe if a bit ends up where it should not.</p>
+        <div class="part-links">
+          <a class="part-dl" href="https://www.arctic.de/us/MX-4/ACTCP00002B" target="_blank" rel="noopener"><span>Arctic MX-4</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-top"><span class="part-n">Air duster</span><span class="part-q">recommended</span></div>
+        <p class="part-d">I used an electric one. Canned air works, but it runs out fast on a job this
+          dusty, and if you tilt the can it spits cold liquid.</p>
+        <div class="part-links">
+          <a class="part-dl" href="https://www.amazon.com/s?k=electric+air+duster" target="_blank" rel="noopener"><span>Electric air duster</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-top"><span class="part-n">Brushes</span><span class="part-q">recommended</span></div>
+        <p class="part-d">An old toothbrush for scrubbing the fan and the vents, and a soft paint brush
+          for the heatsink fins and for dusting off the board. An anti-static brush is the fancy
+          version of the second one.</p>
+        <div class="part-links">
+          <a class="part-dl" href="https://www.ifixit.com/products/anti-static-brush" target="_blank" rel="noopener"><span>Anti-static brush</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-top"><span class="part-n">The rest</span><span class="part-q">from the house</span></div>
+        <p class="part-d">Nitrile gloves, a microfibre cloth, paper or shop towels, and dish soap.
+          The cloth goes under your pry tool so it does not mark the plastic.</p>
+        <div class="part-links">
+          <a class="part-dl" href="https://www.amazon.com/s?k=nitrile+gloves" target="_blank" rel="noopener"><span>Nitrile gloves</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ STEPS ══ -->
+  <section class="gsec" id="steps">
+    <h2 class="gsec-t">How to do it.</h2>
+    <p class="gsec-lead">Nine steps. The first two are the only ones that need patience.</p>
+
+    <!-- 1 -->
+    <div class="step">
+      <div class="step-n">1</div>
+      <div>
+        <h3 class="step-t">Pop off the bottom cover</h3>
+        <p class="gp">Flip the console upside down so the black base is facing you. That whole base
+          is a cover held on by clips all the way around. Work the thin metal pry tool into the seam
+          at a corner until it opens a little, then switch to the plastic spudger and walk it along
+          the side, releasing one clip at a time.</p>
+        <p class="gp">This is honestly the hardest part. <b>The clips are fragile.</b> Go very slowly,
+          do not lever hard in one spot, and keep working your way around the frame. Put the cloth
+          under the tool so you are not pressing a metal edge into the plastic. It will start lifting
+          on one side first. Keep going until it comes away.</p>
+        <div class="gpair">
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-pry-cloth.jpg"
+                 alt="Prying the black bottom cover off the Xbox One S along the seam" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Working the seam.</b> Slowly, around the whole edge.</figcaption>
+          </figure>
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-base-cover-off.jpg"
+                 alt="The black bottom cover removed and held up, covered in dust" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Off.</b> Even the inside of the cover was dusty.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="step">
+      <div class="step-n">2</div>
+      <div>
+        <h3 class="step-t">Take out the six T10 screws and lift off the top</h3>
+        <p class="gp">With the cover off you are looking at a metal plate. Undo the six T10 screws,
+          flip the console back over, and the white top shell lifts straight off.</p>
+        <p class="gp">This is the moment you find out what you are dealing with.</p>
+        <div class="gpair">
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-top-shell-off.jpg"
+                 alt="The Xbox One S with its top shell removed, fan grille and vents covered in dust" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Top shell off.</b> Dust over the fan grille and packed into
+              the vents.</figcaption>
+          </figure>
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-dust-ring-lid.jpg"
+                 alt="The inside of the top shell with a circular ring of dust where the fan sits" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>The underside of the lid.</b> A perfect circle of dust
+              right over the fan.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="step">
+      <div class="step-n">3</div>
+      <div>
+        <h3 class="step-t">Take the inside apart</h3>
+        <p class="gp">Start at the front. Unscrew the small <b>Wi-Fi board</b> on the front corner,
+          then the long black <b>front board</b>, and slide them out. Flip the chassis base-up, take
+          out the screws around the edge of the base plate, turn it back over and lift off the metal
+          shield. Now the hard drive, the disc drive and the fan are all in front of you.</p>
+        <p class="gp">Then the <b>hard drive</b> (unplug its cable first), the <b>disc drive</b>, the
+          <b>power supply</b>, and finally the <b>motherboard</b>, which lifts out with the fan and
+          heatsink still attached. Make sure to keep all your screws in order so you know exactly
+          which ones went where.</p>
+        <figure class="gfig r45 gfig-narrow">
+          <div class="gfig-img"><img src="../images/xbox/xbox-one-s-shield-off.jpg"
+               alt="Inside the Xbox One S with the metal shield off: hard drive, disc drive and a fan clogged with dust" loading="lazy" decoding="async"></div>
+          <figcaption class="gfig-cap"><b>Shield off.</b> Hard drive top left, disc drive below it, and
+            the fan, which should be black.</figcaption>
+        </figure>
+        <div class="gpair">
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-hard-drive-cable.jpg"
+                 alt="Close-up of the hard drive cable being unplugged from the motherboard, with dust caked on the rear vent" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Unplug before you lift.</b> The hard drive and disc drive
+              cables come off the board first.</figcaption>
+          </figure>
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-board-out.jpg"
+                 alt="The Xbox One S motherboard lifted out of the metal tray, showing the X-clamp on its underside" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>The motherboard out.</b> The cross on the underside is the
+              X-clamp that holds the heatsink on. You will need it in step 5.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="step">
+      <div class="step-n">4</div>
+      <div>
+        <h3 class="step-t">Wash the case and the metal</h3>
+        <p class="gp">Every plastic and metal part gets washed: the top shell, the bottom cover, the
+          metal tray and both shields. Blow the loose dust out with the air duster first, over the
+          sink or outside, because there is a lot of it. Then dish soap, warm water and the
+          toothbrush, especially along the vent edges where it packs in.</p>
+        <p class="gp">The power supply does not get washed. Give it a going-over with the air duster
+          and leave it at that. Same for the boards.</p>
+        <div class="gpair">
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-duster-tray.jpg"
+                 alt="Blowing dust out of the metal tray over a sink" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Air first, water second.</b> Most of the dust comes off
+              before anything gets wet.</figcaption>
+          </figure>
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-psu-duster.jpg"
+                 alt="Using an air duster on the Xbox One S power supply" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>The power supply</b> only ever gets air.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="step">
+      <div class="step-n">5</div>
+      <div>
+        <h3 class="step-t">Take the heatsink off and clean off the old paste</h3>
+        <p class="gp">On the underside of the motherboard, undo the X-clamp and lever it off. Turn the
+          board over and the heatsink lifts off the chip. Look how dried out that old paste is.</p>
+        <p class="gp">Scrape the worst of it off with something plastic, then wipe the chip and the
+          bottom of the heatsink with alcohol on a paper towel until the chip is shiny. Not mostly
+          clean. Shiny.</p>
+        <div class="gpair">
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-heatsink-off.jpg"
+                 alt="Lifting the fan and heatsink off the Xbox One S processor" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Heatsink off.</b> Lift it straight up.</figcaption>
+          </figure>
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-scraping-paste.jpg"
+                 alt="Cleaning the old thermal paste off the chip with a plastic scraper and isopropyl alcohol" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Scrape, then alcohol,</b> until there is nothing left.</figcaption>
+          </figure>
+        </div>
+              </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="step">
+      <div class="step-n">6</div>
+      <div>
+        <h3 class="step-t">Scrub the fan and the heatsink</h3>
+        <p class="gp">Now the fan comes off the heatsink: a few screws and clips. Mine went from brown to black with nothing but the toothbrush and running water. The
+          heatsink fins get the paint brush under the tap, so the dust between them rinses out
+          instead of getting pushed further in.</p>
+        <div class="ba">
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-fan-dirty.jpg"
+                 alt="The Xbox One S fan before cleaning, blades and frame thick with brown dust" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Before.</b></figcaption>
+          </figure>
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-fan-clean.jpg"
+                 alt="The same fan after scrubbing, clean and black" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>After.</b> Same fan.</figcaption>
+          </figure>
+        </div>
+        <div class="warn">
+          <div class="warn-t">Let it all dry completely</div>
+          <p class="warn-d">The fan has a motor in the middle. Shake the water out, blow it through
+            with the air duster, and then <b>leave everything you washed for a full day</b> before it
+            goes back in. Water you cannot see is the thing that kills a console after a clean like
+            this, not the cleaning.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="step">
+      <div class="step-n">7</div>
+      <div>
+        <h3 class="step-t">New paste, heatsink back on</h3>
+        <p class="gp">Now put a small line of new paste down the middle of the chip and spread it into
+          a thin, even layer that covers the whole thing. Set the heatsink straight down onto it, refit the
+          X-clamp underneath, and tighten it down a little at each corner at a time so it pulls down
+          evenly. Then press the clean, dry fan back onto the heatsink.</p>
+        <div class="gpair">
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-paste-line.jpg"
+                 alt="Putting a line of new thermal paste onto the clean chip" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>A small line.</b> Smaller than this one.</figcaption>
+          </figure>
+          <figure class="gfig r45">
+            <div class="gfig-img"><img src="../images/xbox/xbox-one-s-paste-spread.jpg"
+                 alt="The new thermal paste spread across the chip" loading="lazy" decoding="async"></div>
+            <figcaption class="gfig-cap"><b>Spread out.</b> Even, and over the whole chip.</figcaption>
+          </figure>
+        </div>
+        <div class="note">
+          <div class="note-t">Do not put too much, like I did</div>
+          <p class="note-d">Look at the photos and you will see I went heavy. The paste is only there to
+            fill the microscopic gaps between two flat metal surfaces. <b>More is not better</b>; the
+            extra just squeezes out of the sides when the heatsink goes on. A thin layer you can
+            almost see the chip through is what you are after.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="step">
+      <div class="step-n">8</div>
+      <div>
+        <h3 class="step-t">Put it back together</h3>
+        <p class="gp">Everything goes back in the reverse order it came out. Plug the fan cable into
+          the board, then lower the board into the clean tray. Then the disc
+          drive and its cable, the power supply, the hard drive, the shield and its screws, the front
+          board, the Wi-Fi board, the top shell, the six T10 screws, and the bottom cover clipped back
+          on.</p>
+        <p class="gp">One thing that caught me: the small bracket by the front USB port has to be seated
+          before the board goes all the way down. I had to lift the board back out and refit it. Check
+          it before you start putting screws in.</p>
+        <figure class="gfig r45 gfig-narrow">
+          <div class="gfig-img"><img src="../images/xbox/xbox-one-s-clean-insides.jpg"
+               alt="The Xbox One S internals reassembled and clean: fan, disc drive and hard drive in the tray" loading="lazy" decoding="async"></div>
+          <figcaption class="gfig-cap"><b>Clean and back in.</b> Compare it with the shield-off photo in step 3.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="step">
+      <div class="step-n">9</div>
+      <div>
+        <h3 class="step-t">Plug it in</h3>
+        <p class="gp">Power, HDMI, and press the button. If it boots to the green logo, you are done.
+          If it does not, check the cables before anything else: the fan, the front board and both
+          drives. One that is not pushed all the way in is the usual culprit.</p>
+        <figure class="gfig r45 gfig-narrow">
+          <div class="gfig-img"><img src="../images/xbox/xbox-one-s-boot-logo.jpg"
+               alt="A monitor showing the green Xbox boot logo next to the cleaned console" loading="lazy" decoding="async"></div>
+          <figcaption class="gfig-cap"><b>It boots right up.</b></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ BEFORE / AFTER ══ -->
+  <section class="gsec">
+    <h2 class="gsec-t">Before and after.</h2>
+    <p class="gsec-lead">Same console, same angles.</p>
+    <div class="ba">
+      <figure class="gfig r45">
+        <div class="gfig-img"><img src="../images/xbox/xbox-one-s-vents-caked.jpg"
+             alt="Side vents full of dust before cleaning" loading="lazy" decoding="async"></div>
+        <figcaption class="gfig-cap"><b>Side vents,</b> before.</figcaption>
+      </figure>
+      <figure class="gfig r45">
+        <div class="gfig-img"><img src="../images/xbox/xbox-one-s-vents-clean.jpg"
+             alt="Side vents clean after the deep clean" loading="lazy" decoding="async"></div>
+        <figcaption class="gfig-cap">After.</figcaption>
+      </figure>
+    </div>
+    <div class="ba">
+      <figure class="gfig r45">
+        <div class="gfig-img"><img src="../images/xbox/xbox-one-s-ports-dirty.jpg"
+             alt="The rear ports of the Xbox One S with dust on them" loading="lazy" decoding="async"></div>
+        <figcaption class="gfig-cap"><b>Rear ports,</b> before.</figcaption>
+      </figure>
+      <figure class="gfig r45">
+        <div class="gfig-img"><img src="../images/xbox/xbox-one-s-ports-clean.jpg"
+             alt="The rear ports clean after the deep clean" loading="lazy" decoding="async"></div>
+        <figcaption class="gfig-cap">After.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ MISTAKES ══ -->
+  <section class="gsec">
+    <h2 class="gsec-t">Three mistakes people make.</h2>
+    <p class="gsec-lead">If you only take three things from this page.</p>
+    <ol class="mlist">
+      <li><b>Only blowing air through the vents.</b> It barely touches the dust, and it actually
+        pushes more of it further inside. You have to open it and clean the fan and the heatsink
+        directly.</li>
+      <li><b>Being too aggressive with the plastics.</b> The case is held together by fragile clips.
+        Cloth under the tool, and go slow.</li>
+      <li><b>Never changing the thermal paste.</b> It sits right between the chip and the heatsink,
+        and it dries out over time. It is the cheapest part of the whole job and probably the one
+        that matters most.</li>
+    </ol>
+  </section>
+
+  <!-- ════════════════════════════════ MORE HELP ══ -->
+  <section class="gsec" style="padding-bottom:1rem">
+    <h2 class="gsec-t">If you get stuck.</h2>
+    <p class="gsec-lead">iFixit has photo guides for nearly every individual part of the One S,
+      including screw-by-screw removal for the boards and drives. It is the best place to look if a
+      step here is not lining up with what you are seeing.</p>
+    <p class="gp"><a class="glink" href="https://www.ifixit.com/Device/Xbox_One_S" target="_blank" rel="noopener">Xbox One S repair guides on iFixit</a></p>
+  </section>
+</div>
+
+<a href="https://www.instagram.com/engineeringwitharsh/" class="gback" target="_blank" rel="noopener">
+  <span class="gback-txt">
+    <span class="gback-t">Watch the whole clean</span>
+    <span class="gback-d">The reel is on my Instagram, from the $20 dusty console to the green boot
+      screen.</span>
+  </span>
+  <svg class="gback-arrow" width="26" height="14" viewBox="0 0 26 14" fill="none" aria-hidden="true">
+    <path d="M1 7h22M18 2l5 5-5 5" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
+
+<footer class="pfooter">
+  <a href="../index.html" class="pfooter-brand">ENGINEERINGWITHARSH</a>
+  <span class="pfooter-note">Xbox deep clean guide · 2026</span>
+  <span class="pfooter-legal"><a href="../legal/privacy.html">Privacy</a><span>&middot;</span><a href="../legal/terms.html">Using the files</a></span>
+  <a href="../guides.html" class="pfooter-back">Back to all guides</a>
+</footer>
+
+</body>
+</html>
