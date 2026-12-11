@@ -31,6 +31,7 @@ Arsh Hashmi is an engineer, entrepreneur and creator from New York, building whe
 - [About](https://arshhashmi.com/about)
 - [Builds](https://arshhashmi.com/builds)
 - [AVIWS build guide](https://arshhashmi.com/guides/active-aero-wing)
+- [Xbox One S deep clean guide](https://arshhashmi.com/guides/xbox-deep-clean)
 - [Instagram](https://www.instagram.com/engineeringwitharsh/)
 - [LinkedIn](https://www.linkedin.com/in/arsh-hashmi)
 - [GitHub](https://github.com/ArshHashmi)

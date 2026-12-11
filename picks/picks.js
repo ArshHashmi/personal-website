@@ -1,16 +1,14 @@
 /* My Picks: renders window.PICKS (picks/products.js) into data-picks="page"
-   on my-picks.html, as category tabs over a grid of product cards. */
+   on my-picks.html, as one grid of product cards (top picks first). */
 (() => {
   const PICKS = window.PICKS || [];
   const PLACEHOLDER = 'images/picks/placeholder.svg';
-  const CATS = [['tools', 'Tools'], ['car', 'Car'], ['3d printing', '3D printing'], ['tech/gear', 'Tech/gear']];
   const ARROW = '<svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true"><path d="M1 4.5h10M8 1.5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const PLAY = '<svg viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0l9 5-9 5z"/></svg>';
 
   /* Anything that isn't a real https link (an empty string, a "[reel link]"
      placeholder) counts as not there yet. */
   const isUrl = s => /^https:\/\/\S+$/.test((s || '').trim());
-  const catOf = p => (p.category || '').trim().toLowerCase();
   const sorted = list => [...list].sort((a, b) => !!b.featured - !!a.featured);
 
   const el = (tag, cls, text) => {
@@ -113,24 +111,7 @@
 
   const root = document.querySelector('[data-picks="page"]');
   if (!root) return;
-  const tabs = el('div', 'picks-tabs');
-  tabs.setAttribute('aria-label', 'Categories');
   const grid = el('div', 'picks-grid');
-  const empty = el('p', 'picks-empty', 'Nothing here yet.');
-
-  const show = cat => {
-    for (const t of tabs.children) t.setAttribute('aria-pressed', t.dataset.cat === cat);
-    const list = sorted(PICKS.filter(p => catOf(p) === cat));
-    grid.replaceChildren(...list.map(card));
-    empty.hidden = list.length > 0;
-  };
-  for (const [cat, label] of CATS) {
-    const t = el('button', 'picks-tab', label);
-    t.type = 'button';
-    t.dataset.cat = cat;
-    t.onclick = () => show(cat);
-    tabs.append(t);
-  }
-  root.append(tabs, grid, empty);
-  show('tools');
+  grid.append(...sorted(PICKS).map(card));
+  root.append(grid);
 })();
