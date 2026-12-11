@@ -5,17 +5,6 @@
    brand. */
 
 /* ── Category filter: About's tags, the selected one lit ── */
-.picks-tabs{display:flex;gap:.45rem;margin-bottom:2.6rem;overflow-x:auto;scrollbar-width:none}
-.picks-tabs::-webkit-scrollbar{display:none}
-.picks-tab{
-  flex:0 0 auto;min-height:38px;padding:.4rem .9rem;border:0;border-radius:8px;
-  font-family:'Manrope',sans-serif;font-size:.88rem;font-weight:500;
-  color:#909090;background:rgba(255,255,255,.055);cursor:pointer;
-  transition:color .15s,background .15s;
-}
-.picks-tab:hover{color:#f0f0f0}
-.picks-tab[aria-pressed="true"]{color:#f0f0f0;background:rgba(255,255,255,.14)}
-.picks-empty{font-family:'Manrope',sans-serif;font-size:.95rem;font-weight:500;color:#7d7d7d;padding:1rem 0 3rem}
 
 /* ── The shelf: What I Built's grid, three across ── */
 .picks-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:2.4rem;row-gap:3.6rem}
@@ -69,7 +58,6 @@ button.pick-media{cursor:pointer}
 .pick-link:disabled{color:#555;background-image:none;cursor:not-allowed;gap:.5rem}
 
 @media(max-width:640px){
-  .picks-tabs{margin:0 -5vw 2rem;padding:0 5vw}
   .picks-grid{display:flex;flex-direction:column;gap:2.9rem}
   .pick-media{border-radius:10px;aspect-ratio:16/11}
   .pick-brand{margin-top:1rem}
