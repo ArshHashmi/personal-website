@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#080808">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#080808"/>
+<title>MacBook Neo thermal pad mod and cooling stand | Arsh Hashmi</title>
+<meta name="description" content="The thermal pad mod for the MacBook Neo, step by step, plus a free 3D printed stand that puts a 120 mm fan under it. Tools, pad thickness, the STL and the test results."/>
+<link rel="canonical" href="https://arshhashmi.com/guides/macbook-neo"/>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arsh Hashmi">
+<meta property="og:title" content="MacBook Neo thermal pad mod and cooling stand">
+<meta property="og:description" content="The thermal pad mod for the MacBook Neo, step by step, plus a free 3D printed stand that puts a 120 mm fan under it. Tools, pad thickness, the STL and the test results.">
+<meta property="og:url" content="https://arshhashmi.com/guides/macbook-neo">
+<meta property="og:image" content="https://arshhashmi.com/images/neo/neo-share.jpg">
+<meta property="og:image:alt" content="A MacBook Neo on a 3D printed cooling stand">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#f0f0f0;
+  --paper:#080808;
+  --surface:#0f0f0f;
+  --surface-2:#141414;
+  --fog:#555555;
+  --mist:#909090;
+  --line:rgba(255,255,255,.09);
+  --sans:'Sora',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --ui:'Manrope',sans-serif;
+  --amber:#f59e0b;
+  --green:#22c55e;
+
+  /* ── Chart palette ───────────────────────────────────────────────
+     The three wing modes, coloured once and used everywhere on the
+     page so a mode's colour means the same thing in the CFD strip, the
+     bar charts and the state diagram. Dark-mode steps validated as a
+     set against this page's #0f0f0f chart surface: lightness band and
+     chroma floor pass, worst CVD ΔE 9.4 (deutan), worst normal-vision
+     ΔE 20.9, all three ≥3:1 contrast. Every bar also carries a text
+     label, so identity is never colour alone. */
+  --m-neutral:#3987e5;
+  --m-cruise:#199e70;
+  --m-airbrake:#d95926;
+}
+html{
+  scroll-behavior:smooth;background:#080808;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+a,button{-webkit-tap-highlight-color:rgba(255,255,255,.12);touch-action:manipulation}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+
+/* ── NAV (shared across every sub-page — unchanged) ── */
+.pnav{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:60px;
+  padding:0 5vw;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  background:rgba(8,8,8,.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.pnav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.pnav-logo-wordmark{font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap;line-height:1}
+.pnav-links{display:flex;list-style:none;align-items:center;gap:.4rem;justify-content:center}
+.pnav-links a{font-family:var(--ui);font-size:.82rem;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.72);text-decoration:none;padding:.46rem 1.05rem;border-radius:7px;white-space:nowrap;background:rgba(255,255,255,.08);transition:color .14s,background .14s}
+.pnav-links a:hover{color:#fff;background:rgba(255,255,255,.16)}
+.pnav-links a.is-active{color:#fff;background:rgba(255,255,255,.14)}
+.pnav-right{display:flex;align-items:center;gap:.65rem;justify-self:end}
+.pnav-cta{font-family:var(--sans);font-size:.82rem;font-weight:400;letter-spacing:-.01em;color:rgba(255,255,255,.28);text-decoration:none;white-space:nowrap;transition:color .15s}
+.pnav-cta:hover{color:rgba(255,255,255,.55)}
+@media(max-width:680px){
+  .pnav{
+    height:auto;padding:.55rem 4vw;row-gap:.5rem;
+    grid-template-columns:1fr auto;
+  }
+  .pnav-logo{grid-column:1;grid-row:1}
+  .pnav-right{grid-column:2;grid-row:1}
+  .pnav-links{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:.3rem}
+  /* Capsules on a phone too. They read as buttons on the desktop bar and
+     as bare words here, which made the row look like a caption. */
+  .pnav-links a{
+    font-size:.78rem;padding:.4rem .62rem;flex:0 0 auto;
+    background:rgba(255,255,255,.08);border-radius:8px;
+    color:rgba(255,255,255,.74);
+    display:flex;align-items:center;min-height:34px;
+  }
+  .pnav-links a.is-active,.pnav-links a:hover{background:rgba(255,255,255,.2);color:#fff}
+  .pnav-logo{min-height:34px;align-items:center}
+  .pnav-logo-wordmark{font-size:.76rem}
+  .pnav-cta{padding:.5rem 0;font-size:.82rem}
+}
+.back-fab{
+  position:fixed;top:72px;left:1.5rem;z-index:150;
+  display:inline-flex;align-items:center;gap:.48rem;
+  font-family:var(--mono);font-size:.56rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(240,240,240,.42);
+  background:rgba(10,10,10,.62);
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.08);border-radius:999px;
+  padding:.5rem 1rem .5rem .68rem;
+  text-decoration:none;
+  box-shadow:0 2px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:color .3s cubic-bezier(.16,1,.3,1),border-color .3s cubic-bezier(.16,1,.3,1),background .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1);
+}
+.back-fab:hover{color:rgba(240,240,240,.95);border-color:rgba(255,255,255,.22);background:rgba(22,22,22,.88);box-shadow:0 4px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);transform:translateX(-2px)}
+.back-fab:active{transform:translateX(-1px) scale(.98);transition-duration:.1s}
+.back-fab-icon{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);flex-shrink:0;transition:background .3s cubic-bezier(.16,1,.3,1),border-color .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1)}
+.back-fab:hover .back-fab-icon{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);transform:translateX(-1px)}
+.back-fab-icon svg{width:9px;height:9px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body .back-fab{top:88px;left:1rem}
+@media(max-width:900px){ .back-fab{display:none} }
+/* View Transitions */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:200ms ease-out both vt-out}
+::view-transition-new(root){animation:380ms cubic-bezier(.16,1,.3,1) 80ms both vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+.pnav{view-transition-name:site-nav}
+.back-fab{view-transition-name:back-fab}
+::view-transition-old(site-nav),::view-transition-new(site-nav),::view-transition-old(back-fab),::view-transition-new(back-fab){animation:none;mix-blend-mode:normal}
+
+/* ══════════════════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════════════════ */
+/* ── Page head ── */
+.ghero{padding:9rem 6vw 0;max-width:1400px;margin:0 auto}
+.gkicker{font-family:var(--ui);font-size:.95rem;font-weight:600;color:var(--mist);display:block;margin-bottom:1.1rem}
+.gtitle{
+  font-family:var(--sans);font-size:clamp(2.4rem,5.6vw,4.8rem);font-weight:800;
+  letter-spacing:-.045em;line-height:1;color:var(--ink);max-width:16ch;
+}
+.glead{margin-top:1.6rem;font-size:1.12rem;font-weight:300;line-height:1.78;color:var(--mist);max-width:56ch}
+
+/* ── Status ── */
+.gstatus{
+  margin:3.2rem 0 0;padding:1.5rem 1.7rem;border-radius:13px;
+  background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+  max-width:64ch;
+}
+.gstatus-t{font-family:var(--sans);font-size:1.1rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.gstatus-d{margin-top:.5rem;font-family:var(--ui);font-size:.96rem;font-weight:500;line-height:1.6;color:var(--mist)}
+
+/* ── What it will cover ── */
+.gsec{padding:5.5rem 6vw 0;max-width:1400px;margin:0 auto}
+.gsec-t{font-family:var(--sans);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-.035em;color:var(--ink)}
+.gchapters{margin-top:2.2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 3vw}
+.gchap{display:flex;gap:1.1rem;align-items:baseline}
+.gchap-n{font-family:var(--sans);font-size:.95rem;font-weight:700;color:var(--fog);flex-shrink:0;min-width:1.6rem}
+.gchap-b{min-width:0}
+.gchap-t{font-family:var(--sans);font-size:1.06rem;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.gchap-d{margin-top:.3rem;font-family:var(--ui);font-size:.93rem;font-weight:500;line-height:1.55;color:var(--mist)}
+
+/* ── Back to the write-up ── */
+.gback{
+  margin:5rem 6vw 0;max-width:1400px;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  padding:2.1rem 2.3rem;border-radius:14px;text-decoration:none;color:inherit;
+  background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+  transition:background .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.16,1,.3,1);
+}
+@media(min-width:1520px){.gback{margin-left:auto;margin-right:auto}}
+.gback:hover{background:#171c24;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transform:translateY(-2px)}
+.gback:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:3px}
+.gback-txt{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.gback-t{font-family:var(--sans);font-size:1.4rem;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.gback-d{font-family:var(--ui);font-size:.96rem;font-weight:500;line-height:1.55;color:var(--mist);max-width:52ch}
+.gback-arrow{flex-shrink:0;color:var(--ink);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.gback:hover .gback-arrow{transform:translateX(5px)}
+
+.pfooter{
+  margin-top:5rem;padding:2.6rem 6vw;
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.pfooter-brand{font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.pfooter-note{font-family:var(--ui);font-size:.9rem;font-weight:500;color:var(--fog)}
+.pfooter-back{
+  font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:-.01em;
+  color:var(--ink);text-decoration:none;padding-bottom:4px;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;
+}
+
+@media(max-width:900px){
+  .gchapters{grid-template-columns:1fr;gap:1.4rem}
+}
+@media(max-width:700px){
+  .ghero{padding:7.5rem 5vw 0}
+  .gsec{padding:3.8rem 5vw 0}
+  .glead{font-size:1.04rem;line-height:1.7}
+  .gstatus{padding:1.3rem 1.3rem;margin-top:2.4rem}
+  .gback{margin:3.4rem 5vw 0;padding:1.5rem 1.4rem;gap:1.1rem;border-radius:12px}
+  .gback-t{font-size:1.15rem}
+  .gback-d{font-size:.9rem}
+  .gback-arrow{width:20px;height:11px}
+  .pfooter{padding:2rem 5vw;gap:1.1rem}
+  .pfooter-back{padding:.6rem 0}
+  .pfooter-brand{display:inline-block;padding:.6rem 0}
+  .pfooter-note{width:100%}
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   GUIDE
+   Long-form build instructions. Steps are numbered and self-contained,
+   the reasoning sits in callouts beside the doing, and every number in
+   here comes from the report rather than from memory.
+   ══════════════════════════════════════════════════════════════════ */
+.gwrap{max-width:1400px;margin:0 auto;padding:0 6vw}
+.gsec{padding:5.5rem 0 0}
+.gsec-t{font-family:var(--sans);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.06;color:var(--ink)}
+.gsec-lead{margin-top:1.1rem;font-size:1.08rem;font-weight:300;line-height:1.75;color:var(--mist);max-width:62ch}
+.gsec-lead b{color:var(--ink);font-weight:600}
+.gp{margin-top:1.1rem;font-size:1.04rem;font-weight:300;line-height:1.78;color:var(--mist);max-width:66ch}
+.gp b{color:var(--ink);font-weight:600}
+.gp code,.ginline{font-family:var(--mono);font-size:.92em;color:var(--ink);background:rgba(255,255,255,.07);padding:.12em .4em;border-radius:4px}
+
+/* ── Meta strip ── */
+.gmeta{
+  margin-top:2.6rem;display:grid;min-width:0;
+  grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1.6rem 2rem;
+}
+.gmeta-v{font-family:var(--sans);font-size:1.5rem;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.gmeta-k{margin-top:.3rem;font-family:var(--ui);font-size:.9rem;font-weight:500;line-height:1.45;color:var(--fog)}
+
+/* ── Steps ── */
+.step{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:1.6rem;margin-top:3.4rem}
+.step > div{min-width:0}
+.step-n{
+  font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--ink);
+  width:3.4rem;height:3.4rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.step-t{font-family:var(--sans);font-size:1.32rem;font-weight:700;letter-spacing:-.025em;color:var(--ink);padding-top:.6rem}
+.step .gp:first-of-type{margin-top:.8rem}
+
+/* ── Callouts ── */
+.note,.warn{
+  margin-top:1.5rem;padding:1.25rem 1.4rem;border-radius:12px;max-width:66ch;
+  background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+}
+.warn{background:#1c1410;box-shadow:inset 0 0 0 1px rgba(217,89,38,.4)}
+.note-t,.warn-t{font-family:var(--sans);font-size:1.02rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.warn-t{color:#ffa06a}
+.note-d,.warn-d{margin-top:.5rem;font-family:var(--ui);font-size:.98rem;font-weight:500;line-height:1.65;color:var(--mist)}
+.note-d b,.warn-d b{color:var(--ink);font-weight:700}
+
+/* ── Bill of materials ── */
+.bom-wrap{margin-top:2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.bom{width:100%;min-width:660px;border-collapse:collapse;font-family:var(--ui);font-size:.96rem}
+.bom th{
+  text-align:left;font-weight:700;color:var(--ink);font-size:.9rem;
+  padding:.8rem .9rem;border-bottom:1px solid rgba(255,255,255,.16);white-space:nowrap;
+}
+.bom td{padding:.9rem;border-bottom:1px solid rgba(255,255,255,.07);color:var(--mist);vertical-align:top;line-height:1.5}
+.bom td:first-child{color:var(--ink);font-weight:600}
+.bom tr:last-child td{border-bottom:0}
+.bom-qty{white-space:nowrap;color:var(--ink)}
+.bom-hint{display:none;margin-top:.85rem;font-family:var(--ui);font-size:.88rem;font-weight:500;color:var(--fog)}
+
+/* ── Checklists ── */
+.check{margin-top:1.6rem;display:grid;gap:.75rem;max-width:66ch;padding:0;list-style:none}
+/* Not a grid. In a grid container every child element becomes its own
+   item, so the <b> lead-in and the sentence after it landed in separate
+   cells and the text wrapped a word at a time. An absolutely positioned
+   marker leaves the content as ordinary flowing inline text. */
+.check li{
+  position:relative;padding-left:2.2rem;
+  font-family:var(--ui);font-size:1rem;font-weight:500;line-height:1.6;color:var(--mist);
+}
+.check li::before{
+  content:'';position:absolute;left:0;top:.18em;
+  width:1.35rem;height:1.35rem;border-radius:5px;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);
+}
+.check li b{color:var(--ink);font-weight:700}
+
+/* ── Spec pairs ── */
+.specs{margin-top:1.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1.4rem 2rem;max-width:70ch;min-width:0}
+.spec-v{font-family:var(--sans);font-size:1.25rem;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.spec-k{margin-top:.25rem;font-family:var(--ui);font-size:.9rem;font-weight:500;line-height:1.45;color:var(--fog)}
+
+/* ── Figures ── */
+.gfig{margin:2.2rem 0 0}
+.gfig-img{
+  position:relative;overflow:hidden;border-radius:12px;background:#0a0a0a;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 26px 50px -30px rgba(0,0,0,1);
+}
+.gfig-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gfig-img.contain{background:#0d1117}
+.gfig-img.contain img{object-fit:contain}
+.r169 .gfig-img{aspect-ratio:16/9}
+.r43  .gfig-img{aspect-ratio:4/3}
+.gfig-cap{margin-top:.85rem;font-family:var(--ui);font-size:.94rem;font-weight:500;line-height:1.6;color:var(--fog);max-width:70ch}
+.gfig-cap b{color:var(--ink);font-weight:700}
+.gpair{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2.2rem}
+.gpair .gfig{margin-top:0}
+
+/* ── Code ── */
+.code-wrap{margin-top:1.8rem;border-radius:12px;overflow:hidden;background:#0c1015;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.code-bar{
+  padding:.7rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.09);
+  font-family:var(--ui);font-size:.88rem;font-weight:600;color:var(--mist);
+}
+.code{margin:0;padding:1.1rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.code code{font-family:var(--mono);font-size:.86rem;line-height:1.75;color:#cfd6e0;white-space:pre;display:block}
+.code .c{color:#6b7480}
+.code .k{color:#8cc4ff}
+.code .n{color:#ffa06a}
+
+/* ── Mode row ── */
+.modes3{margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.m3{padding:1.3rem 1.4rem;border-radius:13px;background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.m3-top{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem}
+.m3-n{font-family:var(--sans);font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.m3-a{font-family:var(--sans);font-size:1.05rem;font-weight:700}
+.m3-d{margin-top:.6rem;font-family:var(--ui);font-size:.94rem;font-weight:500;line-height:1.55;color:var(--mist)}
+.m3-f{margin-top:.9rem;font-family:var(--ui);font-size:.9rem;font-weight:500;color:var(--fog)}
+.m3-f b{color:var(--ink);font-weight:700}
+
+@media(max-width:900px){
+  .gpair{grid-template-columns:1fr;gap:1.4rem}
+  .modes3{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .gwrap{padding:0 5vw}
+  .gsec{padding-top:3.6rem}
+  .gsec-t{font-size:clamp(1.55rem,6.4vw,2.1rem)}
+  .gsec-lead{font-size:1.02rem}
+  .gp{font-size:1rem}
+  .step{grid-template-columns:minmax(0,1fr);gap:.9rem;margin-top:2.6rem}
+  .step-n{width:2.7rem;height:2.7rem;font-size:.95rem}
+  .step-t{padding-top:0;font-size:1.18rem}
+  .gmeta{gap:1.3rem 1.4rem}
+  .gmeta-v{font-size:1.3rem}
+  .bom-hint{display:block}
+  .note,.warn{padding:1.1rem 1.15rem}
+  .code code{font-size:.8rem}
+}
+
+@media(max-width:700px){
+  /* A scrolling table on a phone hides the column that matters and leaves
+     tall empty rows behind it. Each part becomes its own card instead,
+     captioned from the header row it no longer has. */
+  .bom-wrap{overflow-x:visible}
+  .bom{min-width:0;display:block}
+  .bom thead{display:none}
+  .bom tbody,.bom tr,.bom td{display:block}
+  .bom tr{
+    padding:1.1rem 1.2rem;margin-bottom:.9rem;border-radius:12px;
+    background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+  }
+  .bom td{border:0;padding:0}
+  .bom td:first-child{font-size:1.08rem;font-weight:700;line-height:1.35}
+  .bom td[data-l]::before{
+    content:attr(data-l);display:block;
+    font-family:var(--ui);font-size:.8rem;font-weight:600;letter-spacing:.005em;
+    color:var(--fog);margin:.75rem 0 .15rem;
+  }
+  .bom-hint{display:none}
+}
+
+/* ── Downloads ──
+   The parts are provided, so this is the section the page is built around.
+   Each card is one printable part with its own file. */
+.dl-all{
+  display:flex;align-items:center;justify-content:space-between;gap:1.6rem;
+  margin-top:2rem;padding:1.7rem 1.9rem;border-radius:14px;text-decoration:none;color:inherit;
+  background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+  transition:background .3s ease,box-shadow .3s ease,transform .3s cubic-bezier(.16,1,.3,1);
+}
+.dl-all:hover{background:#171c24;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);transform:translateY(-2px)}
+.dl-all:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:3px}
+.dl-all-t{font-family:var(--sans);font-size:1.3rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);display:block}
+.dl-all-d{margin-top:.4rem;font-family:var(--ui);font-size:.95rem;font-weight:500;line-height:1.5;color:var(--mist);display:block}
+.dl-icon{flex-shrink:0;color:var(--ink)}
+
+.parts{margin-top:1.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.1rem}
+.part{
+  display:flex;flex-direction:column;gap:.55rem;min-width:0;
+  padding:1.25rem 1.35rem;border-radius:13px;
+  background:#0f1319;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.part-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.part-n{font-family:var(--sans);font-size:1.06rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.part-q{flex-shrink:0;font-family:var(--ui);font-size:.86rem;font-weight:600;color:var(--fog)}
+.part-d{font-family:var(--ui);font-size:.93rem;font-weight:500;line-height:1.55;color:var(--mist)}
+.part-dl{
+  margin-top:auto;padding-top:.9rem;display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:-.01em;
+  color:var(--ink);text-decoration:none;align-self:flex-start;
+}
+.part-dl span{
+  padding-bottom:3px;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;
+}
+.part-dl svg{flex-shrink:0;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.part-dl:hover svg{transform:translateY(2px)}
+.part.is-missing .part-dl{pointer-events:none;color:var(--fog)}
+.part.is-missing .part-dl span{background:none}
+
+/* ── Licence strip ── */
+.lic{
+  margin-top:2rem;padding:1.4rem 1.5rem;border-radius:13px;
+  background:#181207;box-shadow:inset 0 0 0 1px rgba(245,165,36,.32);
+}
+.lic-t{font-family:var(--sans);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:#f5c06a}
+.lic-d{margin-top:.55rem;font-family:var(--ui);font-size:.98rem;font-weight:500;line-height:1.65;color:var(--mist)}
+.lic-d b{color:var(--ink);font-weight:700}
+.lic-d a{color:#f5c06a;text-decoration:underline;text-underline-offset:3px}
+
+/* ── Print table ── */
+.pt-wrap{margin-top:2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pt{width:100%;min-width:640px;border-collapse:collapse;font-family:var(--ui);font-size:.96rem}
+.pt th{text-align:left;font-weight:700;color:var(--ink);font-size:.9rem;padding:.8rem .9rem;border-bottom:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.pt td{padding:.9rem;border-bottom:1px solid rgba(255,255,255,.07);color:var(--mist);vertical-align:top;line-height:1.5}
+.pt td:first-child{color:var(--ink);font-weight:600}
+.pt tr:last-child td{border-bottom:0}
+
+@media(max-width:700px){
+  .dl-all{padding:1.35rem 1.3rem;gap:1rem;border-radius:12px}
+  .dl-all-t{font-size:1.12rem}
+  .dl-all-d{font-size:.9rem}
+  .dl-icon{width:22px;height:22px}
+  .parts{grid-template-columns:1fr}
+  /* Same stacking as the materials table: the column worth reading is last. */
+  .pt-wrap{overflow-x:visible}
+  .pt{min-width:0;display:block}
+  .pt thead{display:none}
+  .pt tbody,.pt tr,.pt td{display:block}
+  .pt tr{padding:1.1rem 1.2rem;margin-bottom:.9rem;border-radius:12px;background:#12161c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+  .pt td{border:0;padding:0}
+  .pt td:first-child{font-size:1.06rem;font-weight:700}
+  .pt td[data-l]::before{
+    content:attr(data-l);display:block;
+    font-family:var(--ui);font-size:.8rem;font-weight:600;color:var(--fog);margin:.75rem 0 .15rem;
+  }
+}
+
+.pfooter-legal{display:flex;align-items:center;gap:.9rem;font-family:'Manrope',sans-serif;font-size:.88rem;font-weight:500}
+.pfooter-legal a{color:#7d7d7d;text-decoration:none}
+.pfooter-legal a:hover{color:#f0f0f0}
+.pfooter-legal span{color:#3d3d3d}
+@media(max-width:700px){.pfooter-legal{width:100%;padding:.35rem 0}}
+
+/* Five links don't fit one phone row at full length, so the long labels
+   swap for one word each there (What I Built -> Builds, and so on). */
+.nav-short{display:none}
+@media(max-width:680px){.nav-long{display:none}.nav-short{display:inline}}
+
+/* ══════════════════════════════════════════════════════════════════
+   XBOX GUIDE
+   Everything here was shot on a phone, so the photos are portrait.
+   Pairs stay side by side down to small phones, where a single column
+   of 4:5 frames would turn each step into a long scroll of pictures.
+   ══════════════════════════════════════════════════════════════════ */
+.r45 .gfig-img{aspect-ratio:4/5}
+.gfig-narrow{max-width:520px}
+.gwrap .gpair{max-width:880px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.2rem;max-width:880px}
+.ba .gfig{margin-top:0}
+.mlist{margin-top:1.6rem;padding:0;list-style:none;counter-reset:m;display:grid;gap:1.1rem;max-width:620px}
+.mlist li{counter-increment:m;position:relative;padding-left:2.4rem;font-family:var(--ui);font-size:1rem;font-weight:500;line-height:1.6;color:var(--mist)}
+.mlist li::before{content:"0" counter(m);position:absolute;left:0;top:0;font-family:var(--mono);font-size:.85rem;font-weight:500;color:var(--fog);padding-top:.15rem}
+.mlist b{color:var(--ink);font-weight:700}
+.ba-hero{margin-top:2.8rem;max-width:760px}
+.part-links{margin-top:auto;padding-top:.45rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.part-links .part-dl{margin-top:0;padding:.45rem 0}
+.part-dl:hover svg{transform:translate(1px,-1px)}
+.glink{
+  font-family:var(--sans);font-weight:600;color:var(--ink);text-decoration:none;padding-bottom:3px;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;
+}
+@media(max-width:900px){
+  .gwrap .gpair{grid-template-columns:1fr 1fr;gap:1rem}
+}
+@media(max-width:700px){
+  .ba,.gwrap .gpair{gap:.75rem;margin-top:1.6rem}
+  .ba-hero{margin-top:2.2rem}
+  .ba .gfig-cap,.gwrap .gpair .gfig-cap{font-size:.86rem;line-height:1.5;margin-top:.6rem}
+  .gfig-img{border-radius:10px}
+  .gfig-narrow{max-width:none}
+}
+@media(max-width:380px){
+  .gwrap .gpair{grid-template-columns:1fr}
+}
+
+/* Photo slots still waiting for a picture. Delete this rule once `grep -c todo` on this file is 0. */
+.todo .gfig-img{display:grid;place-items:center;border:1px dashed rgba(255,255,255,.3);padding:1rem;text-align:center;font-family:var(--mono);font-size:.8rem;color:var(--mist)}
+.pt td.todo{color:#ffa06a}
+</style>
+</head>
+<body>
+
+<nav class="pnav">
+  <a href="../index.html#hero-name" class="pnav-logo">
+    <span class="pnav-logo-wordmark">ENGINEERINGWITHARSH</span>
+  </a>
+  <ul class="pnav-links">
+    <li><a href="../index.html#hero-name">Home</a></li>
+    <li><a href="../builds.html"><span class="nav-long">What I Built</span><span class="nav-short">Builds</span></a></li>
+    <li><a href="../guides.html" class="is-active"><span class="nav-long">How-To Guides</span><span class="nav-short">Guides</span></a></li>
+    <li><a href="../my-picks.html"><span class="nav-long">My Picks</span><span class="nav-short">Picks</span></a></li>
+    <li><a href="../about.html"><span class="nav-long">About Me</span><span class="nav-short">About</span></a></li>
+  </ul>
+  <div class="pnav-right">
+    <a href="../contact.html" class="pnav-cta">Contact</a>
+  </div>
+</nav>
+<a href="../guides.html" class="back-fab" aria-label="Back to guides">
+  <span class="back-fab-icon"><svg viewBox="0 0 9 9"><polyline points="6,1 2,4.5 6,8"/></svg></span>
+  Back
+</a>
+
+<header class="ghero">
+  <span class="gkicker">How-to guide</span>
+  <h1 class="gtitle">Give a MacBook Neo the cooling it never got</h1>
+  <p class="glead">The MacBook Neo has no fan. When the chip gets hot, all it can do is slow itself
+     down. And the big piece of aluminum right under it isn't helping, because there is about a
+     millimeter of air in between. This is how to fill that gap with a thermal pad, and how to
+     print a stand that puts a real fan under it.</p>
+  <p class="glead"><b>You can do just the pad.</b> No printer needed. The stand is the second half.</p>
+
+  <div class="ba ba-hero">
+    <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-stand-hero.jpg">neo-stand-hero.jpg</div>
+          <figcaption class="gfig-cap"><b>The stand.</b> A 120 mm fan blowing straight up at the bottom case.</figcaption>
+        </figure>
+    <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-pad-on-chip.jpg">neo-pad-on-chip.jpg</div>
+          <figcaption class="gfig-cap"><b>The pad.</b> It bridges the gap between the chip and the case.</figcaption>
+        </figure>
+  </div>
+
+  <div class="gmeta">
+    <div><div class="gmeta-v">8</div><div class="gmeta-k">Screws. Two of them are longer</div></div>
+    <div><div class="gmeta-v">1 to 1.5 mm</div><div class="gmeta-k">Pad thickness people have used</div></div>
+    <div><div class="gmeta-v">120 mm</div><div class="gmeta-k">Standard PC fan for the stand</div></div>
+    <div><div class="gmeta-v">Free</div><div class="gmeta-k">The stand file, below</div></div>
+  </div>
+</header>
+
+<div class="gwrap">
+
+  <section class="gsec" id="file">
+    <h2 class="gsec-t">The file.</h2>
+    <p class="gsec-lead">If you came for the stand, here it is.</p>
+    <a class="dl-all" href="../files/neo/macbook-neo-cooling-stand.stl" download>
+      <span>
+        <span class="dl-all-t">Download the cooling stand</span>
+        <span class="dl-all-d">One STL, one piece, no supports. Already turned on its side, which is
+          how it prints. Needs 205 &times; 88 mm of bed and 250 mm of height.</span>
+      </span>
+      <svg class="dl-icon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3v14m0 0 5-5m-5 5-5-5M4 21h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <p class="gp">It's free. If it helps, <a class="glink" href="https://www.instagram.com/engineeringwitharsh/" target="_blank" rel="noopener">follow the build on Instagram</a>.
+      That's where the tests and the next version go up.</p>
+  </section>
+
+  <section class="gsec">
+    <h2 class="gsec-t">Why it slows down.</h2>
+    <p class="gsec-lead">The Neo runs an A18 Pro, the chip from the iPhone 16 Pro. Under a long, heavy
+      load it gets to around 100&deg;C and cuts its own speed to stay there. That's normal and
+      it isn't broken. It just means you lose speed the longer you push it.</p>
+    <p class="gp">Air is really bad at moving heat. It's why a puffy jacket works. So the heat gets
+      stuck at the chip instead of spreading into the case. A thermal pad fills that gap with
+      something that conducts, and the whole bottom of the laptop becomes the heatsink.</p>
+    <div class="note">
+      <div class="note-t">It runs faster, not really cooler</div>
+      <p class="note-d">This one surprises people. With just a pad, the chip still climbs to about the
+        same temperature. It gets more work done while it's there, because the heat
+        has somewhere to go.</p>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <h2 class="gsec-t">Before you start.</h2>
+    <ul class="check">
+      <li><b>Run your test first.</b> Pick something repeatable, like a 10 minute Cinebench run, and
+        write the score down. You can't get a "before" after.</li>
+      <li><b>Shut it down</b> all the way and unplug it. Sleep doesn't count.</li>
+      <li><b>Back it up</b> if there's anything on it you'd miss.</li>
+      <li><b>Get something to keep screws in,</b> with a separate spot for the two long ones.</li>
+    </ul>
+    <div class="warn">
+      <div class="warn-t">What you're signing up for</div>
+      <p class="warn-d"><b>The bottom gets hot.</b> That's the whole point, but it means this isn't a
+        lap laptop during heavy work. One creator measured almost 50&deg;C on the case. <b>Apple can
+        refuse to cover damage a mod causes.</b> The pad peels off, but do this at your own risk.
+        <b>Nobody has good long-term battery numbers yet,</b> including me. I'm tracking mine and I'll
+        post them here.</p>
+    </div>
+  </section>
+
+  <section class="gsec" id="tools">
+    <h2 class="gsec-t">What you need.</h2>
+    <p class="gsec-lead">The first three are for the pad. The rest are for the stand.</p>
+    <div class="parts">
+      <div class="part">
+        <div class="part-top"><span class="part-n">P5 pentalobe driver</span><span class="part-q">essential</span></div>
+        <p class="part-d">The tiny five-point star Apple uses on the bottom screws, sold as P5 or 1.2 mm. Nothing else fits, and the wrong bit will strip them.</p>
+        <div class="part-links"><a class="part-dl" href="https://www.amazon.com/s?k=p5+pentalobe+screwdriver" target="_blank" rel="noopener"><span>P5 driver</span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10l7-7M4.5 3H10v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="part">
+        <div class="part-top"><span class="part-n">Thermal pad</span><span class="part-q">essential</span></div>
+        <p class="part-d">People have used 1 mm and 1.5 mm on top of the black sheet that covers the board. Start with 1 mm. If it doesn&rsquo;t leave a mark on the case, go up.</p>
+        <div class="part-links"><a class="part-dl" href="https://www.amazon.com/s?k=thermal+pad+1mm" target="_blank" rel="noopener"><span>1 mm pad</span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10l7-7M4.5 3H10v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="part-dl" href="https://www.amazon.com/s?k=thermal+pad+1.5mm" target="_blank" rel="noopener"><span>1.5 mm pad</span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10l7-7M4.5 3H10v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="part">
+        <div class="part-top"><span class="part-n">Scissors and a screw tray</span><span class="part-q">from the house</span></div>
+        <p class="part-d">The pad cuts like soft rubber. Leave the plastic film on while you cut it.</p>
+        <div class="part-links"></div>
+      </div>
+      <div class="part">
+        <div class="part-top"><span class="part-n">120 mm PC fan</span><span class="part-q">for the stand</span></div>
+        <p class="part-d">Any standard 120 &times; 25 mm case fan, with the four self-tapping screws that come with it.</p>
+        <div class="part-links"><a class="part-dl" href="https://www.amazon.com/s?k=120mm+pc+fan" target="_blank" rel="noopener"><span>120 mm fan</span><svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10l7-7M4.5 3H10v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="part">
+        <div class="part-top"><span class="part-n">Fan controller</span><span class="part-q">for the stand</span></div>
+        <p class="part-d"><span class="todo">TODO: Arsh&rsquo;s fan model, controller model and how it is powered.</span></p>
+        <div class="part-links"></div>
+      </div>
+      <div class="part">
+        <div class="part-top"><span class="part-n">Filament</span><span class="part-q">for the stand</span></div>
+        <p class="part-d">I printed mine in ABS. PETG should be fine too. I&rsquo;d skip PLA, since it starts going soft around 60&deg;C and the case can reach about 50.</p>
+        <div class="part-links"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gsec" id="steps">
+    <h2 class="gsec-t">Part one: the pad.</h2>
+    <p class="gsec-lead">Six steps. Go slow on the first and the last.</p>
+
+    <div class="step">
+      <div class="step-n">1</div>
+      <div>
+        <h3 class="step-t">Take out the eight screws</h3>
+        <p class="gp">Laptop shut down, upside down, on something soft. All eight are on the bottom.</p>
+        <p class="gp"><b>The two by the trackpad are longer.</b> Keep them separate. If they go back in the wrong holes you can damage what&rsquo;s underneath.</p>
+        <div class="gpair">
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-screws.jpg">neo-screws.jpg</div>
+          <figcaption class="gfig-cap"><b>All eight.</b> The two long ones have their own spot.</figcaption>
+        </figure>
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-long-screw.jpg">neo-long-screw.jpg</div>
+          <figcaption class="gfig-cap"><b>Long next to short.</b> Easy to mix up.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">2</div>
+      <div>
+        <h3 class="step-t">Slide the bottom off</h3>
+        <p class="gp">Push the bottom case back toward the hinge, then lift. It&rsquo;s held by small hooks, so it wants to slide and not get pried straight up.</p>
+        <div class="gpair">
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-bottom-off.jpg">neo-bottom-off.jpg</div>
+          <figcaption class="gfig-cap"><b>Off.</b> Those hooks are why it slides.</figcaption>
+        </figure>
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-inside.jpg">neo-inside.jpg</div>
+          <figcaption class="gfig-cap"><b>Inside.</b> No fan anywhere.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">3</div>
+      <div>
+        <h3 class="step-t">Find the chip</h3>
+        <p class="gp">The logic board is the strip up by the hinge. The chip is around the middle of it, under a thin black sheet. That sheet spreads a bit of heat, but it doesn&rsquo;t touch the case.</p>
+        <p class="gp">Leave the sheet where it is.</p>
+        <div class="gpair">
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-chip-area.jpg">neo-chip-area.jpg</div>
+          <figcaption class="gfig-cap"><b>The chip</b> is under here.</figcaption>
+        </figure>
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-gap.jpg">neo-gap.jpg</div>
+          <figcaption class="gfig-cap"><b>The gap,</b> from the side.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">4</div>
+      <div>
+        <h3 class="step-t">Cut the pad and lay it down</h3>
+        <p class="gp">Cut a piece that covers the chip area. Peel the film off one side, lay it down flat, then peel the top.</p>
+        <p class="gp">I ran mine over the chip and the storage chip next to it. I haven&rsquo;t tested what the storage part adds by itself.</p>
+        <p class="gp"><b>Keep it off the battery.</b> You want heat going into the case, not into the cells.</p>
+        <div class="gpair">
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-pad-cut.jpg">neo-pad-cut.jpg</div>
+          <figcaption class="gfig-cap"><b>Cut to size</b> with the film still on.</figcaption>
+        </figure>
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-pad-placed.jpg">neo-pad-placed.jpg</div>
+          <figcaption class="gfig-cap"><b>Down flat,</b> no folds.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">5</div>
+      <div>
+        <h3 class="step-t">Check that it touches</h3>
+        <p class="gp">Set the bottom back on, press lightly over the pad, and take it off again. You should see a mark on the inside of the case where the pad pressed on it.</p>
+        <p class="gp">No mark means it isn&rsquo;t touching, so go thicker. If the case won&rsquo;t sit down without forcing it, go thinner.</p>
+        <figure class="gfig r45 gfig-narrow todo">
+          <div class="gfig-img" data-src="../images/neo/neo-contact-mark.jpg">neo-contact-mark.jpg</div>
+          <figcaption class="gfig-cap"><b>The mark.</b> This is how you know it worked.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">6</div>
+      <div>
+        <h3 class="step-t">Close it and test again</h3>
+        <p class="gp">Hook the bottom on, slide it forward, and start all eight screws by hand before you tighten any of them. Long ones by the trackpad.</p>
+        <p class="gp">Boot it up and run the exact same test.</p>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="gsec" id="stand">
+    <h2 class="gsec-t">Part two: the stand.</h2>
+    <p class="gsec-lead">The pad gets the heat into the case. The fan gets it out of the case.</p>
+
+    <div class="step">
+      <div class="step-n">1</div>
+      <div>
+        <h3 class="step-t">Print it on its side</h3>
+        <p class="gp">The file is already turned the right way. On its side, every surface is a straight wall, so it needs no supports.</p>
+        <p class="gp"><span class="todo">TODO: Arsh&rsquo;s layer height, walls, infill, brim, print time and grams.</span></p>
+        <div class="gpair">
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-stand-printing.jpg">neo-stand-printing.jpg</div>
+          <figcaption class="gfig-cap"><b>On its side</b> on the printer.</figcaption>
+        </figure>
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-stand-bare.jpg">neo-stand-bare.jpg</div>
+          <figcaption class="gfig-cap"><b>Done.</b> One piece.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">2</div>
+      <div>
+        <h3 class="step-t">Screw the fan in, blowing up</h3>
+        <p class="gp">The fan goes under the deck and blows <b>up</b> at the laptop. Most fans have a small arrow on the frame for airflow. Point it up. Four screws, one in each corner.</p>
+        <div class="gpair">
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-fan-arrow.jpg">neo-fan-arrow.jpg</div>
+          <figcaption class="gfig-cap"><b>The arrow</b> points at the laptop.</figcaption>
+        </figure>
+        <figure class="gfig r45 todo">
+          <div class="gfig-img" data-src="../images/neo/neo-fan-mounted.jpg">neo-fan-mounted.jpg</div>
+          <figcaption class="gfig-cap"><b>Four screws</b> from the top.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">3</div>
+      <div>
+        <h3 class="step-t">Set the laptop on it</h3>
+        <p class="gp">Front edge against the lip. The ports on the left stay open. The front of the stand is closed so the warm air leaves out the back and not onto your wrists.</p>
+        
+      </div>
+    </div>
+    <div class="note">
+      <div class="note-t">Why the fan isn't centered</div>
+      <p class="note-d">The middle of a fan is the motor, and it barely moves any air. If the fan sat dead
+        center, that dead spot would land right on the chip. So it's shifted 30 mm to the left, which
+        puts the chip over the blades. The fan sits 17 mm under the case.</p>
+    </div>
+  </section>
+
+  <section class="gsec" id="results">
+    <h2 class="gsec-t">What it did.</h2>
+    <p class="gsec-lead">Same laptop, same room, same 10 minute Cinebench run, four ways.</p>
+    <div class="pt-wrap">
+      <table class="pt">
+        <thead><tr><th>Setup</th><th>Score</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>Stock</td><td class="todo" data-l="Score">TODO run A</td><td data-l="Change">&ndash;</td></tr>
+          <tr><td>Fan only</td><td class="todo" data-l="Score">TODO run B</td><td class="todo" data-l="Change">TODO</td></tr>
+          <tr><td>Pad only</td><td class="todo" data-l="Score">TODO run C</td><td class="todo" data-l="Change">TODO</td></tr>
+          <tr><td>Pad and fan</td><td class="todo" data-l="Score">TODO run D</td><td class="todo" data-l="Change">TODO</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="gp">One laptop, so treat it as a rough answer. Other people's pad results are all over the
+      place too: <a class="glink" href="https://youtu.be/Qob_PYXZdB4" target="_blank" rel="noopener">Kirk Endsley</a> got about 10% in
+      Cinebench, <a class="glink" href="https://youtube.com/shorts/QA-fcQfRdEs" target="_blank" rel="noopener">mryeester</a> went from 36 to 42 fps in Cyberpunk, and
+      <a class="glink" href="https://nyaa.sh/essays/macbook-neo-thermal-mod" target="_blank" rel="noopener">nyaa.sh</a> got 4 to 8% in Cyberpunk but a slightly
+      <b>worse</b> Cinebench score. The videos showing double the frame rate used copper or liquid cooling, not
+      just a pad.</p>
+  </section>
+
+  <section class="gsec" style="padding-bottom:1rem">
+    <h2 class="gsec-t">Want to undo it?</h2>
+    <p class="gsec-lead">Same eight screws, peel the pad off, close it up. If you need the inside in more
+      detail, iFixit has the full teardown.</p>
+    <p class="gp"><a class="glink" href="https://www.ifixit.com/News/116152/" target="_blank" rel="noopener">MacBook Neo teardown on iFixit</a></p>
+  </section>
+</div>
+
+<a href="https://www.instagram.com/engineeringwitharsh/" class="gback" target="_blank" rel="noopener">
+  <span class="gback-txt">
+    <span class="gback-t">See what happens to the battery</span>
+    <span class="gback-d">I'm running this mod every day and posting the 30 day check on Instagram.
+      Follow so you don't miss it.</span>
+  </span>
+  <svg class="gback-arrow" width="26" height="14" viewBox="0 0 26 14" fill="none" aria-hidden="true"><path d="M1 7h22M18 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<footer class="pfooter">
+  <a href="../index.html" class="pfooter-brand">ENGINEERINGWITHARSH</a>
+  <span class="pfooter-note">MacBook Neo guide · 2026</span>
+  <span class="pfooter-legal"><a href="../legal/privacy.html">Privacy</a><span>&middot;</span><a href="../legal/terms.html">Using the files</a></span>
+  <a href="../guides.html" class="pfooter-back">Back to all guides</a>
+</footer>
+
+</body>
+</html>
