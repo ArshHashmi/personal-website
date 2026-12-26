@@ -25,7 +25,7 @@ window.PICKS = [
     category: "tools",
     image: "images/picks/suzume-flex-head-ratcheting-wrench-set.jpg",
     blurb: "long handles and flex heads for the bolts a normal wrench can't reach.",
-    link: "",
+    link: "https://link.amazon/B05GN9vot",
     reel: "",
     featured: true
   },
